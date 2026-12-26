@@ -1,0 +1,213 @@
+{
+  "tiers": [
+    {
+      "total_exp_required": 0,
+      "trades": [
+        {
+          "wants": [
+            {
+              "item": "minecraft:diamond",
+              "quantity": 12
+            }
+          ],
+          "gives": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 2
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "minecraft:netherite_ingot",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 3
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "minecraft:nether_star",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 8
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:golden_carrot",
+              "quantity": 12
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:arrow",
+              "quantity": 64
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:firework_rocket",
+              "quantity": 32
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 2
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:golden_apple",
+              "quantity": 3
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 2
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:ender_pearl",
+              "quantity": 16
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 3
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:experience_bottle",
+              "quantity": 32
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 5
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:totem_of_undying",
+              "quantity": 1
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 10
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:enchanted_golden_apple",
+              "quantity": 1
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "voyager:star_steel",
+              "quantity": 16
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:elytra",
+              "quantity": 1
+            }
+          ],
+          "trader_exp": 0,
+          "max_uses": 999,
+          "reward_exp": false
+        }
+      ]
+    }
+  ]
+}

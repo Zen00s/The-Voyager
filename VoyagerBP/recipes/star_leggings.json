@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:star_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SNS",
+      "S S",
+      "S S"
+    ],
+    "key": {
+      "S": {
+        "item": "voyager:star_steel"
+      },
+      "N": {
+        "item": "minecraft:netherite_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "voyager:star_steel"
+      }
+    ],
+    "result": {
+      "item": "voyager:star_leggings",
+      "count": 1
+    }
+  }
+}

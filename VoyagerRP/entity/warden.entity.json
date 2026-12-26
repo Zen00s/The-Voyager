@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:warden",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/warden",
+        "fx": "textures/voyager/warden_fx"
+      },
+      "geometry": {
+        "default": "geometry.warden",
+        "fx": "geometry.warden_fx"
+      },
+      "animations": {
+        "idle": "animation.warden.idle",
+        "attack": "controller.animation.warden.attack",
+        "swing": "animation.warden.swing",
+        "slam": "animation.warden.slam",
+        "throw": "animation.warden.throw",
+        "charge": "animation.warden.charge",
+        "stun": "animation.warden.stun",
+        "roar": "animation.warden.roar",
+        "death": "animation.warden.death"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.pose = query.property('voyager:pose');"
+        ],
+        "scale": "1.0 * math.min(1.0, 0.05 + query.life_time / 2.0)",
+        "animate": [
+          "idle",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.realm",
+        "controller.render.princess_fx"
+      ]
+    }
+  }
+}

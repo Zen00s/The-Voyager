@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:trophy",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/voyager/warden",
+        "body0": "textures/voyager/warden",
+        "body1": "textures/voyager/tide_god",
+        "body2": "textures/voyager/body_0",
+        "body3": "textures/voyager/king_body_0",
+        "body4": "textures/voyager/princess",
+        "body5": "textures/voyager/first_star"
+      },
+      "geometry": {
+        "body0": "geometry.warden",
+        "body1": "geometry.tide_god",
+        "body2": "geometry.voyager_0",
+        "body3": "geometry.king_0",
+        "body4": "geometry.princess",
+        "body5": "geometry.first_star"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.kind = query.property('voyager:kind');"
+        ],
+        "scale": "(variable.kind == 0 ? 0.30 : (variable.kind == 1 ? 0.20 : (variable.kind == 2 ? 0.24 : (variable.kind == 3 ? 0.12 : (variable.kind == 4 ? 1.10 : 0.16)))))"
+      },
+      "render_controllers": [
+        "controller.render.trophy"
+      ]
+    }
+  }
+}

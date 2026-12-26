@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:globe",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/globe",
+        "fx": "textures/voyager/globe_fx"
+      },
+      "geometry": {
+        "default": "geometry.globe",
+        "fx": "geometry.globe_fx"
+      },
+      "animations": {
+        "idle": "animation.globe.idle"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.realm",
+        "controller.render.princess_fx"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "voyager:king_1"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 65,
+        "fog_end": 380,
+        "fog_color": "#4A0A0E",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

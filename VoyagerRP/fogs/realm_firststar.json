@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "voyager:realm_firststar"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 90,
+        "fog_end": 520,
+        "fog_color": "#3A2A18",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

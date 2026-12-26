@@ -1,0 +1,47 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.globe.idle": {
+      "loop": true,
+      "animation_length": 3600,
+      "bones": {
+        "ball": {
+          "rotation": [
+            0,
+            "query.anim_time * 9",
+            14
+          ]
+        },
+        "cloud": {
+          "rotation": [
+            0,
+            "query.anim_time * 14",
+            14
+          ]
+        },
+        "moon": {
+          "rotation": [
+            0,
+            "query.anim_time * 22",
+            0
+          ]
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 60 + 0) * 2",
+            0
+          ]
+        },
+        "crown": {
+          "rotation": [
+            0,
+            "query.anim_time * -30",
+            0
+          ],
+          "scale": "query.property('voyager:owned')"
+        }
+      }
+    }
+  }
+}

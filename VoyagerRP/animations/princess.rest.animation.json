@@ -1,0 +1,39 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.princess.rest": {
+      "loop": true,
+      "animation_length": 10,
+      "bones": {
+        "arml": {
+          "rotation": [
+            4,
+            0,
+            9
+          ]
+        },
+        "armr": {
+          "rotation": [
+            4,
+            0,
+            -9
+          ]
+        },
+        "forel": {
+          "rotation": [
+            -14,
+            0,
+            0
+          ]
+        },
+        "forer": {
+          "rotation": [
+            -14,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

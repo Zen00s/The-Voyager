@@ -1,0 +1,8 @@
+// Kamera: Sie kommt nach jeder Fahrt zurück, auch wenn Minecraft Befehle verschluckt und wenn sich Auftritt und Finale überschneiden.  node build/test-camera.mjs <boss>
+import assert from 'assert/strict'; import { ents, run, world, system, setup, Player, realm, over } from './mock.mjs'; import { load } from './load.mjs';
+over.getTopmostBlock = () => ({ y: 64 }); await load(); setup.dropCamera = true; const { cinematic, watching } = await globalThis.voyagerLib();
+const p = new Player({ x: 0, y: 65, z: 0 }); p.dimension = realm; p.location = { x: 0, y: 101, z: 3000 }; p.dp['voyager:vision'] = true; ents.push(p); const o = (x, y = 100) => ({ x, y, z: 0 });
+let fade = 0; system.runInterval(() => { if (fade) p.camera.fade({}); }, 1); for (const clash of [10, 20, 40, 41, 42, 43, 44, 60, 90]) { // zweite Fahrt beginnt zu verschiedenen Zeiten; eine Blende fällt genau auf das Ende
+  cinematic([p], o(0), o(5), [[20, o(1), o(5)], [20, o(2), o(5)]]); await run(clash); cinematic([p], o(9), o(5), [[20, o(8), o(5)], [20, o(7), o(5)]]); for (let i = 0; i < 140; i++) { fade = i > 36 && i < 46; await run(1); } assert(!p.cam, 'Kamera hängt, Versatz ' + clash); assert(!watching.has(p.id)); }
+cinematic([p], o(0), o(5), [[40, o(1), o(5)]]); await run(10); assert(p.cam); p.isSneaking = true; await run(6); p.isSneaking = false; assert(!p.cam, 'Schleichen überspringt'); await run(80); assert(!p.cam);
+p.cam = 1; p.isSneaking = true; await run(20); assert(!p.cam, 'Schleichen befreit eine hängende Kamera'); p.isSneaking = false; cinematic([p], o(0), o(5), [[40, o(1), o(5)]]); await run(5); p.hp = 0; await run(4); p.cam = 1; p.hp = 100; world.afterEvents.playerSpawn.fire({ player: p }); await run(80); assert(!p.cam, 'nach dem Tod frei'); console.log('Kamera: ok');

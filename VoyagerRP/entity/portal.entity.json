@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:portal",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/portal"
+      },
+      "geometry": {
+        "default": "geometry.portal",
+        "fx": "geometry.portal_fx"
+      },
+      "animations": {
+        "open": "animation.king_portal.open"
+      },
+      "scripts": {
+        "animate": [
+          "open"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.black_hole",
+        "controller.render.black_hole_fx"
+      ]
+    }
+  }
+}

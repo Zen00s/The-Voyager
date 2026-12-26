@@ -1,0 +1,10 @@
+node_modules/
+# Zwischendateien der Tests, entstehen bei jedem Lauf neu
+build/.arena.json
+build/.broken.json
+build/.king.json
+build/.kingblocks.json
+build/.scripts*/
+t.zip
+# Fertige Datei: gehört auf GitHub unter Releases, sonst wächst der Verlauf je Version um 30 MB
+*.mcaddon

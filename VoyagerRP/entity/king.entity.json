@@ -1,0 +1,62 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:king",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/king_body_0",
+        "body0": "textures/voyager/king_body_0",
+        "body1": "textures/voyager/king_body_1",
+        "body2": "textures/voyager/king_body_2",
+        "fx0": "textures/voyager/king_fx_0",
+        "fx1": "textures/voyager/king_fx_1",
+        "fx2": "textures/voyager/king_fx_2"
+      },
+      "geometry": {
+        "body0": "geometry.king_0",
+        "body1": "geometry.king_1",
+        "body2": "geometry.king_2",
+        "fx0": "geometry.king_fx_0",
+        "fx1": "geometry.king_fx_1",
+        "fx2": "geometry.king_fx_2"
+      },
+      "animations": {
+        "idle": "animation.king.idle",
+        "attack": "controller.animation.king.attack",
+        "cast": "animation.king.cast",
+        "pull": "animation.king.pull",
+        "slam": "animation.king.slam",
+        "gaze": "animation.king.gaze",
+        "spin": "animation.king.spin",
+        "close": "animation.king.close",
+        "roar": "animation.king.roar",
+        "death": "animation.king.death"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.look = 30.0;"
+        ],
+        "pre_animation": [
+          "variable.pose = query.property('voyager:pose');",
+          "variable.orbs = query.property('voyager:orbs');",
+          "variable.cast = query.property('voyager:cast');",
+          "variable.form = query.property('voyager:phase');",
+          "variable.look = math.lerp(variable.look, query.property('voyager:look'), math.min(1.0, query.delta_time * 3.0));"
+        ],
+        "scale": "math.min(1.0, 0.05 + query.life_time / 3.0)",
+        "animate": [
+          "idle",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.voyager",
+        "controller.render.voyager_fx"
+      ]
+    }
+  }
+}

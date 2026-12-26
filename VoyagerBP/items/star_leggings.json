@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "voyager:star_leggings",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "star_leggings",
+      "minecraft:glint": false,
+      "minecraft:rarity": "rare",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.voyager:star_leggings"
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 6
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_legs",
+        "value": 22
+      }
+    }
+  }
+}

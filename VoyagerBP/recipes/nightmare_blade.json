@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:nightmare_blade"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "XXX",
+      "XVX",
+      "XXX"
+    ],
+    "key": {
+      "X": {
+        "item": "voyager:nightmare_shard"
+      },
+      "V": {
+        "item": "voyager:void_blade"
+      }
+    },
+    "unlock": [
+      {
+        "item": "voyager:nightmare_shard"
+      }
+    ],
+    "result": {
+      "item": "voyager:nightmare_blade",
+      "count": 1
+    }
+  }
+}

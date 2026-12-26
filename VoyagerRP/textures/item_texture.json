@@ -1,0 +1,54 @@
+{
+  "resource_pack_name": "voyager",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "voyager_core": {
+      "textures": "textures/items/voyager_core"
+    },
+    "kings_seal": {
+      "textures": "textures/items/kings_seal"
+    },
+    "king_core": {
+      "textures": "textures/items/king_core"
+    },
+    "star_steel": {
+      "textures": "textures/items/star_steel"
+    },
+    "star_blade": {
+      "textures": "textures/items/star_blade"
+    },
+    "void_blade": {
+      "textures": "textures/items/void_blade"
+    },
+    "star_helmet": {
+      "textures": "textures/items/star_helmet"
+    },
+    "star_chestplate": {
+      "textures": "textures/items/star_chestplate"
+    },
+    "star_leggings": {
+      "textures": "textures/items/star_leggings"
+    },
+    "star_boots": {
+      "textures": "textures/items/star_boots"
+    },
+    "star_compass": {
+      "textures": "textures/items/star_compass"
+    },
+    "nightmare_heart": {
+      "textures": "textures/items/nightmare_heart"
+    },
+    "nightmare_shard": {
+      "textures": "textures/items/nightmare_shard"
+    },
+    "nightmare_blade": {
+      "textures": "textures/items/nightmare_blade"
+    },
+    "stone_glove": {
+      "textures": "textures/items/stone_glove"
+    },
+    "star_crown": {
+      "textures": "textures/items/star_crown"
+    }
+  }
+}

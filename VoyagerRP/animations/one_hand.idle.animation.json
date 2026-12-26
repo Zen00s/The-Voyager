@@ -1,0 +1,58 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.one_hand.idle": {
+      "loop": true,
+      "animation_length": 3600,
+      "bones": {
+        "palm": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 80 + 0) * 1",
+            0
+          ],
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 0) * 3",
+            0,
+            "math.sin(query.anim_time * 50 + 0) * 4"
+          ]
+        },
+        "halo": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 40"
+          ]
+        },
+        "f0": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 0) * 5",
+            0,
+            0
+          ]
+        },
+        "f1": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 40) * 5",
+            0,
+            0
+          ]
+        },
+        "f2": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 80) * 5",
+            0,
+            0
+          ]
+        },
+        "f3": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 120) * 5",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

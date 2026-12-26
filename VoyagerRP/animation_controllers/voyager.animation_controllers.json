@@ -1,0 +1,1015 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.voyager.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "cast_l": "variable.pose == 1"
+            },
+            {
+              "cast_r": "variable.pose == 2"
+            },
+            {
+              "slash": "variable.pose == 3"
+            },
+            {
+              "pull": "variable.pose == 4"
+            },
+            {
+              "nova": "variable.pose == 5"
+            },
+            {
+              "leap": "variable.pose == 6"
+            },
+            {
+              "dash": "variable.pose == 7"
+            },
+            {
+              "beam": "variable.pose == 8"
+            },
+            {
+              "spiral": "variable.pose == 9"
+            },
+            {
+              "meteors": "variable.pose == 10"
+            },
+            {
+              "roar": "variable.pose == 11"
+            },
+            {
+              "death": "variable.pose == 12"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "cast_l": {
+          "animations": [
+            "cast_l"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "cast_r": {
+          "animations": [
+            "cast_r"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "slash": {
+          "animations": [
+            "slash"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "pull": {
+          "animations": [
+            "pull"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "nova": {
+          "animations": [
+            "nova"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "leap": {
+          "animations": [
+            "leap"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 6"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "dash": {
+          "animations": [
+            "dash"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 7"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "beam": {
+          "animations": [
+            "beam"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 8"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "spiral": {
+          "animations": [
+            "spiral"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 9"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "meteors": {
+          "animations": [
+            "meteors"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 10"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 11"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 12"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.king.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "cast": "variable.pose == 1"
+            },
+            {
+              "pull": "variable.pose == 2"
+            },
+            {
+              "slam": "variable.pose == 3"
+            },
+            {
+              "gaze": "variable.pose == 4"
+            },
+            {
+              "spin": "variable.pose == 5"
+            },
+            {
+              "close": "variable.pose == 6"
+            },
+            {
+              "roar": "variable.pose == 7"
+            },
+            {
+              "death": "variable.pose == 8"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "cast": {
+          "animations": [
+            "cast"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "pull": {
+          "animations": [
+            "pull"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "slam": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "gaze": {
+          "animations": [
+            "gaze"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "spin": {
+          "animations": [
+            "spin"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "close": {
+          "animations": [
+            "close"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 6"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 7"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 8"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.warden.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "swing": "variable.pose == 1"
+            },
+            {
+              "slam": "variable.pose == 2"
+            },
+            {
+              "throw": "variable.pose == 3"
+            },
+            {
+              "charge": "variable.pose == 4"
+            },
+            {
+              "stun": "variable.pose == 5"
+            },
+            {
+              "roar": "variable.pose == 6"
+            },
+            {
+              "death": "variable.pose == 7"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "swing": {
+          "animations": [
+            "swing"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "slam": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "throw": {
+          "animations": [
+            "throw"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "charge": {
+          "animations": [
+            "charge"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "stun": {
+          "animations": [
+            "stun"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 6"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 7"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.tide_god.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "cast": "variable.pose == 1"
+            },
+            {
+              "throw": "variable.pose == 2"
+            },
+            {
+              "slam": "variable.pose == 3"
+            },
+            {
+              "judge": "variable.pose == 4"
+            },
+            {
+              "stun": "variable.pose == 5"
+            },
+            {
+              "roar": "variable.pose == 6"
+            },
+            {
+              "death": "variable.pose == 7"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "cast": {
+          "animations": [
+            "cast"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "throw": {
+          "animations": [
+            "throw"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "slam": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "judge": {
+          "animations": [
+            "judge"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "stun": {
+          "animations": [
+            "stun"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 6"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 7"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.guardian.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "cast": "variable.pose == 1"
+            },
+            {
+              "slam": "variable.pose == 2"
+            },
+            {
+              "roar": "variable.pose == 3"
+            },
+            {
+              "death": "variable.pose == 4"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "cast": {
+          "animations": [
+            "cast"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "slam": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.dark_elaria.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "cast": "variable.pose == 1"
+            },
+            {
+              "spin": "variable.pose == 2"
+            },
+            {
+              "sing": "variable.pose == 3"
+            },
+            {
+              "point": "variable.pose == 4"
+            },
+            {
+              "bound": "variable.pose == 5"
+            },
+            {
+              "stun": "variable.pose == 6"
+            },
+            {
+              "roar": "variable.pose == 7"
+            },
+            {
+              "death": "variable.pose == 8"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "cast": {
+          "animations": [
+            "cast"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "spin": {
+          "animations": [
+            "spin"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "sing": {
+          "animations": [
+            "sing"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "point": {
+          "animations": [
+            "point"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "bound": {
+          "animations": [
+            "bound"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "stun": {
+          "animations": [
+            "stun"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 6"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 7"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 8"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.first_star.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "cast": "variable.pose == 1"
+            },
+            {
+              "open": "variable.pose == 2"
+            },
+            {
+              "close": "variable.pose == 3"
+            },
+            {
+              "spin": "variable.pose == 4"
+            },
+            {
+              "roar": "variable.pose == 5"
+            },
+            {
+              "death": "variable.pose == 6"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "cast": {
+          "animations": [
+            "cast"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "open": {
+          "animations": [
+            "open"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "close": {
+          "animations": [
+            "close"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "spin": {
+          "animations": [
+            "spin"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 6"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.human.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "cast": "variable.pose == 1"
+            },
+            {
+              "punch": "variable.pose == 2"
+            },
+            {
+              "roar": "variable.pose == 3"
+            },
+            {
+              "death": "variable.pose == 4"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "cast": {
+          "animations": [
+            "cast"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "punch": {
+          "animations": [
+            "punch"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.the_one.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "command": "variable.pose == 1"
+            },
+            {
+              "stare": "variable.pose == 2"
+            },
+            {
+              "close": "variable.pose == 3"
+            },
+            {
+              "weak": "variable.pose == 4"
+            },
+            {
+              "roar": "variable.pose == 5"
+            },
+            {
+              "death": "variable.pose == 6"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "command": {
+          "animations": [
+            "command"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "stare": {
+          "animations": [
+            "stare"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "close": {
+          "animations": [
+            "close"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "weak": {
+          "animations": [
+            "weak"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "roar": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 6"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.one_hand.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "slam": "variable.pose == 1"
+            },
+            {
+              "hover": "variable.pose == 2"
+            },
+            {
+              "crack": "variable.pose == 3"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "slam": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "hover": {
+          "animations": [
+            "hover"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "crack": {
+          "animations": [
+            "crack"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    }
+  }
+}

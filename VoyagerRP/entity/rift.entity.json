@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:rift",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/black_hole"
+      },
+      "geometry": {
+        "default": "geometry.black_hole",
+        "fx": "geometry.black_hole_fx"
+      },
+      "animations": {
+        "face": "animation.actor.billboard",
+        "grow": "animation.black_hole.grow",
+        "spin": "animation.black_hole.spin"
+      },
+      "scripts": {
+        "scale": "0.13 * math.min(1.0, query.life_time * 2.0)",
+        "animate": [
+          "face",
+          "spin"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.black_hole",
+        "controller.render.black_hole_fx"
+      ]
+    }
+  }
+}

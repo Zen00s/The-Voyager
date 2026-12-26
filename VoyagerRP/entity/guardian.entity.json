@@ -1,0 +1,102 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:guardian",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/guardian_0",
+        "body0": "textures/voyager/guardian_0",
+        "body1": "textures/voyager/guardian_1",
+        "body2": "textures/voyager/guardian_2",
+        "body3": "textures/voyager/guardian_3",
+        "body4": "textures/voyager/guardian_4",
+        "body5": "textures/voyager/guardian_5",
+        "body6": "textures/voyager/guardian_6",
+        "body7": "textures/voyager/guardian_7",
+        "fx0": "textures/voyager/guardian_0_fx",
+        "fx1": "textures/voyager/guardian_1_fx",
+        "fx2": "textures/voyager/guardian_2_fx",
+        "fx3": "textures/voyager/guardian_3_fx",
+        "fx4": "textures/voyager/guardian_4_fx",
+        "fx5": "textures/voyager/guardian_5_fx",
+        "fx6": "textures/voyager/guardian_6_fx",
+        "fx7": "textures/voyager/guardian_7_fx"
+      },
+      "geometry": {
+        "body0": "geometry.guardian_0",
+        "body1": "geometry.guardian_1",
+        "body2": "geometry.guardian_2",
+        "body3": "geometry.guardian_3",
+        "body4": "geometry.guardian_4",
+        "body5": "geometry.guardian_5",
+        "body6": "geometry.guardian_6",
+        "body7": "geometry.guardian_7",
+        "fx0": "geometry.guardian_0_fx",
+        "fx1": "geometry.guardian_1_fx",
+        "fx2": "geometry.guardian_2_fx",
+        "fx3": "geometry.guardian_3_fx",
+        "fx4": "geometry.guardian_4_fx",
+        "fx5": "geometry.guardian_5_fx",
+        "fx6": "geometry.guardian_6_fx",
+        "fx7": "geometry.guardian_7_fx"
+      },
+      "animations": {
+        "idle0": "animation.guardian.idle0",
+        "idle1": "animation.guardian.idle1",
+        "idle2": "animation.guardian.idle2",
+        "idle3": "animation.guardian.idle3",
+        "idle4": "animation.guardian.idle4",
+        "idle5": "animation.guardian.idle5",
+        "idle6": "animation.guardian.idle6",
+        "idle7": "animation.guardian.idle7",
+        "attack": "controller.animation.guardian.attack",
+        "cast": "animation.guardian.cast",
+        "slam": "animation.guardian.slam",
+        "roar": "animation.guardian.roar",
+        "death": "animation.guardian.death"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.pose = query.property('voyager:pose');",
+          "variable.kind = query.property('voyager:kind');"
+        ],
+        "scale": "1.0 * math.min(1.0, 0.05 + query.life_time / 2.0)",
+        "animate": [
+          {
+            "idle0": "variable.kind == 0"
+          },
+          {
+            "idle1": "variable.kind == 1"
+          },
+          {
+            "idle2": "variable.kind == 2"
+          },
+          {
+            "idle3": "variable.kind == 3"
+          },
+          {
+            "idle4": "variable.kind == 4"
+          },
+          {
+            "idle5": "variable.kind == 5"
+          },
+          {
+            "idle6": "variable.kind == 6"
+          },
+          {
+            "idle7": "variable.kind == 7"
+          },
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.guardian",
+        "controller.render.guardian_fx"
+      ]
+    }
+  }
+}

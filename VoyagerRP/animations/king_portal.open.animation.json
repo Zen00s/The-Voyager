@@ -1,0 +1,28 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.king_portal.open": {
+      "loop": true,
+      "bones": {
+        "portal": {
+          "scale": [
+            "math.min(1.0, 0.02 + math.pow(query.life_time / 1.6, 3.0))",
+            "math.min(1.0, 0.05 + query.life_time / 0.9)",
+            1
+          ]
+        },
+        "swirl": {
+          "rotation": [
+            0,
+            0,
+            "query.life_time * 55"
+          ],
+          "scale": "1.0 + 0.03 * math.sin(query.life_time * 160)"
+        },
+        "rim": {
+          "scale": "1.0 + 0.015 * math.sin(query.life_time * 110)"
+        }
+      }
+    }
+  }
+}

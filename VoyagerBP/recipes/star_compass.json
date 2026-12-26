@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:star_compass"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " S ",
+      "SCS",
+      " S "
+    ],
+    "key": {
+      "S": {
+        "item": "voyager:star_steel"
+      },
+      "C": {
+        "item": "minecraft:compass"
+      }
+    },
+    "unlock": [
+      {
+        "item": "voyager:star_steel"
+      }
+    ],
+    "result": {
+      "item": "voyager:star_compass",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "voyager:void0"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 80,
+        "fog_end": 480,
+        "fog_color": "#100824",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

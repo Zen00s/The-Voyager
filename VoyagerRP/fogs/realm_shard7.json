@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "voyager:realm_shard7"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 60,
+        "fog_end": 330,
+        "fog_color": "#5E2A4C",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

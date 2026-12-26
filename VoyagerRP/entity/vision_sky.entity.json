@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:vision_sky",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "sky0": "textures/voyager/king_sky_0",
+        "sky1": "textures/voyager/king_sky_1",
+        "sky2": "textures/voyager/king_sky_2"
+      },
+      "geometry": {
+        "default": "geometry.arena_sky"
+      },
+      "scripts": {
+        "scale": "0.6"
+      },
+      "render_controllers": [
+        "controller.render.arena_sky"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:tide_god",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/tide_god",
+        "fx": "textures/voyager/tide_god_fx"
+      },
+      "geometry": {
+        "default": "geometry.tide_god",
+        "fx": "geometry.tide_god_fx"
+      },
+      "animations": {
+        "idle": "animation.tide_god.idle",
+        "attack": "controller.animation.tide_god.attack",
+        "cast": "animation.tide_god.cast",
+        "throw": "animation.tide_god.throw",
+        "slam": "animation.tide_god.slam",
+        "judge": "animation.tide_god.judge",
+        "stun": "animation.tide_god.stun",
+        "roar": "animation.tide_god.roar",
+        "death": "animation.tide_god.death"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.pose = query.property('voyager:pose');"
+        ],
+        "scale": "1.0 * math.min(1.0, 0.05 + query.life_time / 2.0)",
+        "animate": [
+          "idle",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.realm",
+        "controller.render.princess_fx"
+      ]
+    }
+  }
+}

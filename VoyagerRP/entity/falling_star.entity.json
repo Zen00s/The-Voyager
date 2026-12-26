@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:falling_star",
+      "materials": {
+        "default": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/falling_star"
+      },
+      "geometry": {
+        "default": "geometry.falling_star"
+      },
+      "animations": {
+        "fall": "animation.falling_star.fall"
+      },
+      "scripts": {
+        "animate": [
+          "fall"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.star_shard"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:one_hand",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/one_hand",
+        "fx": "textures/voyager/one_hand_fx"
+      },
+      "geometry": {
+        "default": "geometry.one_hand",
+        "fx": "geometry.one_hand_fx"
+      },
+      "animations": {
+        "idle": "animation.one_hand.idle",
+        "attack": "controller.animation.one_hand.attack",
+        "slam": "animation.one_hand.slam",
+        "hover": "animation.one_hand.hover",
+        "crack": "animation.one_hand.crack"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.pose = query.property('voyager:pose');"
+        ],
+        "scale": "4.5 * math.min(1.0, 0.05 + query.life_time / 2.0)",
+        "animate": [
+          "idle",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.realm",
+        "controller.render.princess_fx"
+      ]
+    }
+  }
+}

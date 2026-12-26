@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:nightmare_heart"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "OSO",
+      "SNS",
+      "OSO"
+    ],
+    "key": {
+      "O": {
+        "item": "minecraft:crying_obsidian"
+      },
+      "S": {
+        "item": "voyager:star_steel"
+      },
+      "N": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:nether_star"
+      }
+    ],
+    "result": {
+      "item": "voyager:nightmare_heart",
+      "count": 1
+    }
+  }
+}

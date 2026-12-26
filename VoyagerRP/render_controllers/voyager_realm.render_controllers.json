@@ -1,0 +1,165 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.realm": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": false
+    },
+    "controller.render.realm_shadow": {
+      "geometry": "Geometry.shadow",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.shadow"
+      ],
+      "ignore_lighting": false
+    },
+    "controller.render.guardian": {
+      "geometry": "Array.g[query.property('voyager:kind')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.t[query.property('voyager:kind')]"
+      ],
+      "ignore_lighting": false,
+      "arrays": {
+        "textures": {
+          "Array.t": [
+            "Texture.body0",
+            "Texture.body1",
+            "Texture.body2",
+            "Texture.body3",
+            "Texture.body4",
+            "Texture.body5",
+            "Texture.body6",
+            "Texture.body7"
+          ]
+        },
+        "geometries": {
+          "Array.g": [
+            "Geometry.body0",
+            "Geometry.body1",
+            "Geometry.body2",
+            "Geometry.body3",
+            "Geometry.body4",
+            "Geometry.body5",
+            "Geometry.body6",
+            "Geometry.body7"
+          ]
+        }
+      }
+    },
+    "controller.render.guardian_fx": {
+      "geometry": "Array.g[query.property('voyager:kind')]",
+      "materials": [
+        {
+          "*": "Material.fx"
+        }
+      ],
+      "textures": [
+        "Array.t[query.property('voyager:kind')]"
+      ],
+      "ignore_lighting": true,
+      "arrays": {
+        "textures": {
+          "Array.t": [
+            "Texture.fx0",
+            "Texture.fx1",
+            "Texture.fx2",
+            "Texture.fx3",
+            "Texture.fx4",
+            "Texture.fx5",
+            "Texture.fx6",
+            "Texture.fx7"
+          ]
+        },
+        "geometries": {
+          "Array.g": [
+            "Geometry.fx0",
+            "Geometry.fx1",
+            "Geometry.fx2",
+            "Geometry.fx3",
+            "Geometry.fx4",
+            "Geometry.fx5",
+            "Geometry.fx6",
+            "Geometry.fx7"
+          ]
+        }
+      }
+    },
+    "controller.render.trophy": {
+      "geometry": "Array.g[query.property('voyager:kind')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.t[query.property('voyager:kind')]"
+      ],
+      "ignore_lighting": false,
+      "arrays": {
+        "textures": {
+          "Array.t": [
+            "Texture.body0",
+            "Texture.body1",
+            "Texture.body2",
+            "Texture.body3",
+            "Texture.body4",
+            "Texture.body5"
+          ]
+        },
+        "geometries": {
+          "Array.g": [
+            "Geometry.body0",
+            "Geometry.body1",
+            "Geometry.body2",
+            "Geometry.body3",
+            "Geometry.body4",
+            "Geometry.body5"
+          ]
+        }
+      }
+    },
+    "controller.render.realm_sky": {
+      "arrays": {
+        "textures": {
+          "Array.t": [
+            "Texture.sky0",
+            "Texture.sky1",
+            "Texture.sky2",
+            "Texture.sky3",
+            "Texture.sky4",
+            "Texture.sky5",
+            "Texture.sky6",
+            "Texture.sky7"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.t[query.property('voyager:kind')]"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

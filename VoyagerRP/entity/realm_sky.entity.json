@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:realm_sky",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "sky0": "textures/voyager/realm_sky_0",
+        "sky1": "textures/voyager/realm_sky_1",
+        "sky2": "textures/voyager/realm_sky_2",
+        "sky3": "textures/voyager/realm_sky_3",
+        "sky4": "textures/voyager/realm_sky_4",
+        "sky5": "textures/voyager/realm_sky_5",
+        "sky6": "textures/voyager/realm_sky_6",
+        "sky7": "textures/voyager/realm_sky_7"
+      },
+      "geometry": {
+        "default": "geometry.arena_sky"
+      },
+      "render_controllers": [
+        "controller.render.realm_sky"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:shade_voyager",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/body_0",
+        "body0": "textures/voyager/body_0",
+        "body1": "textures/voyager/body_1",
+        "body2": "textures/voyager/body_2",
+        "fx0": "textures/voyager/fx_0",
+        "fx1": "textures/voyager/fx_1",
+        "fx2": "textures/voyager/fx_2"
+      },
+      "geometry": {
+        "body0": "geometry.voyager_0",
+        "fx0": "geometry.voyager_fx_0",
+        "body1": "geometry.voyager_1",
+        "fx1": "geometry.voyager_fx_1",
+        "body2": "geometry.voyager_2",
+        "fx2": "geometry.voyager_fx_2"
+      },
+      "animations": {
+        "idle": "animation.voyager.idle",
+        "attack": "controller.animation.voyager.attack",
+        "cast_l": "animation.voyager.cast_l",
+        "cast_r": "animation.voyager.cast_r",
+        "slash": "animation.voyager.slash",
+        "pull": "animation.voyager.pull",
+        "nova": "animation.voyager.nova",
+        "leap": "animation.voyager.leap",
+        "dash": "animation.voyager.dash",
+        "beam": "animation.voyager.beam",
+        "spiral": "animation.voyager.spiral",
+        "meteors": "animation.voyager.meteors",
+        "roar": "animation.voyager.roar",
+        "death": "animation.voyager.death"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.pose = query.life_time < 2.6 ? 11 : 0.0;"
+        ],
+        "scale": "0.8 * math.min(1.0, 0.05 + query.life_time)",
+        "animate": [
+          "idle",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.voyager",
+        "controller.render.voyager_fx"
+      ]
+    }
+  }
+}

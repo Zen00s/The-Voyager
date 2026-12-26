@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:dark_elaria",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/dark_elaria",
+        "fx": "textures/voyager/dark_elaria_fx",
+        "shadow": "textures/voyager/dark_elaria_shadow"
+      },
+      "geometry": {
+        "default": "geometry.dark_elaria",
+        "fx": "geometry.dark_elaria_fx",
+        "shadow": "geometry.dark_elaria_shadow"
+      },
+      "animations": {
+        "idle": "animation.dark_elaria.idle",
+        "attack": "controller.animation.dark_elaria.attack",
+        "cast": "animation.dark_elaria.cast",
+        "spin": "animation.dark_elaria.spin",
+        "sing": "animation.dark_elaria.sing",
+        "point": "animation.dark_elaria.point",
+        "bound": "animation.dark_elaria.bound",
+        "stun": "animation.dark_elaria.stun",
+        "roar": "animation.dark_elaria.roar",
+        "death": "animation.dark_elaria.death"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.pose = query.property('voyager:pose');"
+        ],
+        "scale": "1.7 * math.min(1.0, 0.05 + query.life_time / 2.0)",
+        "animate": [
+          "idle",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.realm",
+        "controller.render.princess_fx",
+        "controller.render.realm_shadow"
+      ]
+    }
+  }
+}

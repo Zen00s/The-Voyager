@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:kings_seal"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SSS",
+      "SCS",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:nether_star"
+      },
+      "C": {
+        "item": "voyager:voyager_core"
+      }
+    },
+    "unlock": [
+      {
+        "item": "voyager:voyager_core"
+      }
+    ],
+    "result": {
+      "item": "voyager:kings_seal",
+      "count": 1
+    }
+  }
+}

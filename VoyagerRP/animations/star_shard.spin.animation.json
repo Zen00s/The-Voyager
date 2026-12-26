@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.star_shard.spin": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "query.life_time * 500",
+            "query.life_time * 700",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

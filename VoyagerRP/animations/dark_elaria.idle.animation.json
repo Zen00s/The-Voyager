@@ -1,0 +1,231 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.dark_elaria.idle": {
+      "loop": true,
+      "animation_length": 3600,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 80 + 0) * 0.7",
+            0
+          ]
+        },
+        "hair0_0": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 360) * 2 + 3",
+            0,
+            "math.sin(query.anim_time * 56 + 360) * 2"
+          ]
+        },
+        "hair0_1": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 310) * 4 + 5",
+            0,
+            "math.sin(query.anim_time * 56 + 315) * 4.5"
+          ]
+        },
+        "hair0_2": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 260) * 6 + 7",
+            0,
+            "math.sin(query.anim_time * 56 + 270) * 7"
+          ]
+        },
+        "hair1_0": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 400) * 2 + 3",
+            0,
+            "math.sin(query.anim_time * 56 + 415) * 2"
+          ]
+        },
+        "hair1_1": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 350) * 4 + 5",
+            0,
+            "math.sin(query.anim_time * 56 + 370) * 4.5"
+          ]
+        },
+        "hair1_2": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 300) * 6 + 7",
+            0,
+            "math.sin(query.anim_time * 56 + 325) * 7"
+          ]
+        },
+        "hair2_0": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 440) * 2 + 3",
+            0,
+            "math.sin(query.anim_time * 56 + 470) * 2"
+          ]
+        },
+        "hair2_1": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 390) * 4 + 5",
+            0,
+            "math.sin(query.anim_time * 56 + 425) * 4.5"
+          ]
+        },
+        "hair2_2": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 340) * 6 + 7",
+            0,
+            "math.sin(query.anim_time * 56 + 380) * 7"
+          ]
+        },
+        "hair3_0": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 480) * 2 + 3",
+            0,
+            "math.sin(query.anim_time * 56 + 525) * 2"
+          ]
+        },
+        "hair3_1": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 430) * 4 + 5",
+            0,
+            "math.sin(query.anim_time * 56 + 480) * 4.5"
+          ]
+        },
+        "hair3_2": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 380) * 6 + 7",
+            0,
+            "math.sin(query.anim_time * 56 + 435) * 7"
+          ]
+        },
+        "hair4_0": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 520) * 2 + 3",
+            0,
+            "math.sin(query.anim_time * 56 + 580) * 2"
+          ]
+        },
+        "hair4_1": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 470) * 4 + 5",
+            0,
+            "math.sin(query.anim_time * 56 + 535) * 4.5"
+          ]
+        },
+        "hair4_2": {
+          "rotation": [
+            "math.sin(query.anim_time * 70 + 420) * 6 + 7",
+            0,
+            "math.sin(query.anim_time * 56 + 490) * 7"
+          ]
+        },
+        "skirt0": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 0) * 1.6",
+            0,
+            "math.sin(query.anim_time * 50 + 0) * 1.6"
+          ]
+        },
+        "skirt1": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 80) * 1.6",
+            0,
+            "math.sin(query.anim_time * 50 + 90) * 1.6"
+          ]
+        },
+        "skirt2": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 160) * 1.6",
+            0,
+            "math.sin(query.anim_time * 50 + 180) * 1.6"
+          ]
+        },
+        "skirt3": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 240) * 1.6",
+            0,
+            "math.sin(query.anim_time * 50 + 270) * 1.6"
+          ]
+        },
+        "veil0": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 0) * 5 + 6",
+            0,
+            "math.sin(query.anim_time * 48 + 0) * 4"
+          ]
+        },
+        "veil1": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 70) * 5 + 6",
+            0,
+            "math.sin(query.anim_time * 48 + 60) * 4"
+          ]
+        },
+        "veil2": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 140) * 5 + 6",
+            0,
+            "math.sin(query.anim_time * 48 + 120) * 4"
+          ]
+        },
+        "arml": {
+          "rotation": [
+            "math.sin(query.anim_time * 50 + 0) * 4",
+            0,
+            "math.sin(query.anim_time * 44 + 0) * 3 + 14"
+          ]
+        },
+        "armr": {
+          "rotation": [
+            "math.sin(query.anim_time * 50 + 180) * 4",
+            0,
+            "math.sin(query.anim_time * 44 + 0) * -3 - 14"
+          ]
+        },
+        "wingl": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 84 + 0) * 9",
+            "math.sin(query.anim_time * 84 + 0) * 7"
+          ]
+        },
+        "wingr": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 84 + 0) * -9",
+            "math.sin(query.anim_time * 84 + 0) * -7"
+          ]
+        },
+        "shards": {
+          "rotation": [
+            0,
+            "query.anim_time * 46",
+            0
+          ]
+        },
+        "chain0": {
+          "rotation": [
+            0,
+            "query.anim_time * 30",
+            0
+          ],
+          "scale": "query.property('voyager:chains') > 0 ? 1.0 : 0.0"
+        },
+        "chain1": {
+          "rotation": [
+            0,
+            "query.anim_time * -38",
+            0
+          ],
+          "scale": "query.property('voyager:chains') > 1 ? 1.0 : 0.0"
+        },
+        "chain2": {
+          "rotation": [
+            0,
+            "query.anim_time * 24",
+            0
+          ],
+          "scale": "query.property('voyager:chains') > 2 ? 1.0 : 0.0"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "voyager.music0": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/ambient",
+          "stream": true,
+          "volume": 0.55
+        }
+      ]
+    },
+    "voyager.music1": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/phase1",
+          "stream": true,
+          "volume": 0.55
+        }
+      ]
+    },
+    "voyager.music2": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/phase2",
+          "stream": true,
+          "volume": 0.55
+        }
+      ]
+    },
+    "voyager.music3": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/phase3",
+          "stream": true,
+          "volume": 0.55
+        }
+      ]
+    },
+    "voyager.king1": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/king1",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.king2": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/king2",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.king3": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/king3",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.warden": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/warden",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.tides": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/tides",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.elaria": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/elaria",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.guardian": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/guardian",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.firststar": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/firststar",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.palace": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/palace",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.above": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/above",
+          "stream": true,
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.princess": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/voyager/princess",
+          "stream": true,
+          "volume": 0.7
+        }
+      ]
+    },
+    "voyager.roar": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/roar1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/voyager/roar2",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.cast": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/cast1",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/voyager/cast2",
+          "volume": 0.7
+        }
+      ]
+    },
+    "voyager.impact": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/impact1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/voyager/impact2",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.blink": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/blink1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/voyager/blink2",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.whisper": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/whisper1",
+          "volume": 0.6
+        },
+        {
+          "name": "sounds/voyager/whisper2",
+          "volume": 0.6
+        },
+        {
+          "name": "sounds/voyager/whisper3",
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.arrive": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/arrive",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.strike": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/strike",
+          "volume": 0.7
+        }
+      ]
+    },
+    "voyager.pull": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/pull",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.leap": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/leap",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.dash": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/dash",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.charge": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/charge",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.nova": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/nova",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.beam": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/beam",
+          "volume": 0.6
+        }
+      ]
+    },
+    "voyager.meteor": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/meteor",
+          "volume": 0.7
+        }
+      ]
+    },
+    "voyager.reflect": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/reflect",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.heartbeat": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/heartbeat",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.creak": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/creak",
+          "volume": 0.7
+        }
+      ]
+    },
+    "voyager.death": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/death",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.portal": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/portal",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.gaze": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/gaze",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.shatter": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/shatter",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.star": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/star",
+          "volume": 1
+        }
+      ]
+    },
+    "voyager.clock": {
+      "category": "hostile",
+      "min_distance": 16,
+      "max_distance": 160,
+      "sounds": [
+        {
+          "name": "sounds/voyager/clock",
+          "volume": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+// Fallender Stern: funkelnder Kern, weiches Leuchten und ein 34 Blöcke langer Schweif.
+const { Img, noise } = require('./png'), fs = require('fs'); const RP = process.argv[2], TILT = 20; // Schweifneigung = Flugwinkel in story.js (DRIFT/HEIGHT)
+const C = [0, 24, 0], one = (f, uv, s) => ({ [f]: { uv, uv_size: s } });
+const spike = (o, s) => ({ origin: o, size: s, uv: Object.assign({}, ...['north', 'south', 'east', 'west', 'up', 'down'].map(f => one(f, [200, 200], [8, 8]))) });
+const glow = s => [{ origin: [-s / 2, 24 - s / 2, 0], size: [s, s, 0], uv: one('north', [128, 0], [128, 128]) }, { origin: [0, 24 - s / 2, -s / 2], size: [0, s, s], uv: one('east', [128, 0], [128, 128]) }, { origin: [-s / 2, 24, -s / 2], size: [s, 0, s], uv: one('up', [128, 0], [128, 128]) }];
+const tail = (w, l) => [{ origin: [-w / 2, 20, 0], size: [w, l, 0], uv: one('north', [0, 0], [128, 512]) }, { origin: [0, 20, -w / 2], size: [0, l, w], uv: one('east', [0, 0], [128, 512]) }];
+const bones = [{ name: 'root', pivot: C }, { name: 'tail', parent: 'root', pivot: C, rotation: [-TILT, 0, 0], cubes: [...tail(84, 550), ...tail(44, 380)] }, { name: 'glow', parent: 'root', pivot: C, cubes: glow(150) },
+  { name: 'star', parent: 'root', pivot: C, cubes: [spike([-9, 15, -9], [18, 18, 18]), spike([-34, 21, -3], [68, 6, 6]), spike([-3, -10, -3], [6, 68, 6]), spike([-3, 21, -34], [6, 6, 68]), { ...spike([-13, 11, -13], [26, 26, 26]), pivot: C, rotation: [45, 35, 45] }] }];
+fs.writeFileSync(RP + '/models/entity/falling_star.geo.json', JSON.stringify({ format_version: '1.12.0', 'minecraft:geometry': [{ description: { identifier: 'geometry.falling_star', texture_width: 256, texture_height: 512, visible_bounds_width: 60, visible_bounds_height: 80, visible_bounds_offset: [0, 18, 0] }, bones }] }, null, 1));
+const im = new Img(256, 512), cl = v => Math.max(0, Math.min(1, v)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+for (let y = 0; y < 512; y++) for (let x = 0; x < 128; x++) { const up = 1 - y / 511, c = Math.abs((x - 63.5) / 64), w = .95 * Math.pow(1 - up, .7) + .06, streak = .55 + .75 * noise(x / 5, y / 60, 3) * noise(x / 13, y / 25, 8) * 2, k = cl(Math.pow(cl(1 - c / w), 1.5) * Math.pow(1 - up, 1.25) * streak * 1.2); if (k > .01) im.set(x, y, ...mix(mix([255, 250, 235], [150, 215, 255], cl(up * 2.2 + c * .5)), [190, 90, 255], cl(up * 1.6 - .35)), k * 235); }
+for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const a = (x - 63.5) / 64, b = (y - 63.5) / 64, r = Math.hypot(a, b), ray = Math.exp(-Math.abs(a) * 26) * cl(1 - Math.abs(b)) + Math.exp(-Math.abs(b) * 26) * cl(1 - Math.abs(a)), k = cl((Math.exp(-r * r * 9) * .85 + ray * .8) * cl((1 - r) / .25)); if (k > .01) im.set(128 + x, y, ...mix([255, 255, 250], [150, 200, 255], cl(r * 1.8)), k * 240); }
+for (let y = 196; y < 212; y++) for (let x = 196; x < 212; x++) im.set(x, y, 255, 252, 240, 255);
+im.save(RP + '/textures/voyager/falling_star.png');

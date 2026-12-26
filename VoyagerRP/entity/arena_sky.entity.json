@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:arena_sky",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "sky0": "textures/voyager/sky_0",
+        "sky1": "textures/voyager/sky_1",
+        "sky2": "textures/voyager/sky_2"
+      },
+      "geometry": {
+        "default": "geometry.arena_sky"
+      },
+      "render_controllers": [
+        "controller.render.arena_sky"
+      ]
+    }
+  }
+}

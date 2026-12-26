@@ -1,0 +1,130 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.voyager": {
+      "geometry": "Array.g[query.property('voyager:phase')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.t[query.property('voyager:phase')]"
+      ],
+      "ignore_lighting": false,
+      "arrays": {
+        "textures": {
+          "Array.t": [
+            "Texture.body0",
+            "Texture.body1",
+            "Texture.body2"
+          ]
+        },
+        "geometries": {
+          "Array.g": [
+            "Geometry.body0",
+            "Geometry.body1",
+            "Geometry.body2"
+          ]
+        }
+      }
+    },
+    "controller.render.voyager_fx": {
+      "geometry": "Array.g[query.property('voyager:phase')]",
+      "materials": [
+        {
+          "*": "Material.fx"
+        }
+      ],
+      "textures": [
+        "Array.t[query.property('voyager:phase')]"
+      ],
+      "ignore_lighting": true,
+      "arrays": {
+        "textures": {
+          "Array.t": [
+            "Texture.fx0",
+            "Texture.fx1",
+            "Texture.fx2"
+          ]
+        },
+        "geometries": {
+          "Array.g": [
+            "Geometry.fx0",
+            "Geometry.fx1",
+            "Geometry.fx2"
+          ]
+        }
+      }
+    },
+    "controller.render.arena_sky": {
+      "arrays": {
+        "textures": {
+          "Array.t": [
+            "Texture.sky0",
+            "Texture.sky1",
+            "Texture.sky2"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.t[query.property('voyager:phase')]"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.black_hole": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.black_hole_fx": {
+      "geometry": "Geometry.fx",
+      "materials": [
+        {
+          "*": "Material.fx"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.princess_fx": {
+      "geometry": "Geometry.fx",
+      "materials": [
+        {
+          "*": "Material.fx"
+        }
+      ],
+      "textures": [
+        "Texture.fx"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.star_shard": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

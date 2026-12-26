@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "voyager:realm_tides"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 70,
+        "fog_end": 420,
+        "fog_color": "#0A3450",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

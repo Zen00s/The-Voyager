@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:the_one",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/the_one",
+        "fx": "textures/voyager/the_one_fx"
+      },
+      "geometry": {
+        "default": "geometry.the_one",
+        "fx": "geometry.the_one_fx"
+      },
+      "animations": {
+        "idle": "animation.the_one.idle",
+        "attack": "controller.animation.the_one.attack",
+        "command": "animation.the_one.command",
+        "stare": "animation.the_one.stare",
+        "close": "animation.the_one.close",
+        "weak": "animation.the_one.weak",
+        "roar": "animation.the_one.roar",
+        "death": "animation.the_one.death"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.pose = query.property('voyager:pose');"
+        ],
+        "scale": "8.0 * math.min(1.0, 0.05 + query.life_time / 2.0)",
+        "animate": [
+          "idle",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.realm",
+        "controller.render.princess_fx"
+      ]
+    }
+  }
+}

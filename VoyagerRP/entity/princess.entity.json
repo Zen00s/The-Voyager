@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:princess",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/princess",
+        "fx": "textures/voyager/princess_fx"
+      },
+      "geometry": {
+        "default": "geometry.princess",
+        "fx": "geometry.princess_fx"
+      },
+      "animations": {
+        "idle": "animation.princess.idle",
+        "plea": "animation.princess.plea",
+        "rest": "animation.princess.rest"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.calm = query.property('voyager:calm');"
+        ],
+        "animate": [
+          "idle",
+          {
+            "plea": "variable.calm == 0"
+          },
+          {
+            "rest": "variable.calm == 1"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.black_hole",
+        "controller.render.princess_fx"
+      ]
+    }
+  }
+}

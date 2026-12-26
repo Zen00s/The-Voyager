@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "voyager:realm_palace"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 100,
+        "fog_end": 560,
+        "fog_color": "#5A4A6A",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

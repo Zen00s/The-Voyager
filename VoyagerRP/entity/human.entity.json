@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:human",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/human",
+        "fx": "textures/voyager/human_fx"
+      },
+      "geometry": {
+        "default": "geometry.human",
+        "fx": "geometry.human_fx"
+      },
+      "animations": {
+        "idle": "animation.human.idle",
+        "attack": "controller.animation.human.attack",
+        "cast": "animation.human.cast",
+        "punch": "animation.human.punch",
+        "roar": "animation.human.roar",
+        "death": "animation.human.death"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.pose = query.property('voyager:pose');"
+        ],
+        "scale": "1.0 * math.min(1.0, 0.05 + query.life_time / 2.0)",
+        "animate": [
+          "idle",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.realm",
+        "controller.render.princess_fx"
+      ]
+    }
+  }
+}

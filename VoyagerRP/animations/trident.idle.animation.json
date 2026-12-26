@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.trident.idle": {
+      "loop": true,
+      "animation_length": 3600,
+      "bones": {
+        "body": {
+          "rotation": [
+            "math.sin(query.anim_time * 700 + 0) * 0.5",
+            0,
+            "math.sin(query.anim_time * 640 + 0) * 0.5"
+          ]
+        },
+        "spin": {
+          "rotation": [
+            0,
+            "query.anim_time * 120",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

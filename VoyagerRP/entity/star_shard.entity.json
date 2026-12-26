@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:star_shard",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/voyager/shard"
+      },
+      "geometry": {
+        "default": "geometry.star_shard"
+      },
+      "animations": {
+        "spin": "animation.star_shard.spin"
+      },
+      "scripts": {
+        "animate": [
+          "spin"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.star_shard"
+      ]
+    }
+  }
+}

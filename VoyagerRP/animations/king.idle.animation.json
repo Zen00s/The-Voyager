@@ -1,0 +1,462 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.king.idle": {
+      "loop": true,
+      "animation_length": 3600,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 55) * 7",
+            0
+          ],
+          "rotation": [
+            "math.sin(query.anim_time * 40) * 1.5",
+            0,
+            "math.sin(query.anim_time * 30) * 1.5"
+          ]
+        },
+        "head": {
+          "rotation": [
+            "6 + math.sin(query.anim_time * 50) * 4",
+            "math.sin(query.anim_time * 33) * 9",
+            "math.sin(query.anim_time * 21) * 5"
+          ]
+        },
+        "eye": {
+          "rotation": [
+            "variable.look",
+            "math.sin(query.anim_time * 47) * 3",
+            0
+          ]
+        },
+        "lidt": {
+          "rotation": [
+            "math.sin(query.anim_time * 70) * 3",
+            0,
+            0
+          ]
+        },
+        "lidb": {
+          "rotation": [
+            "math.sin(query.anim_time * 70) * -3",
+            0,
+            0
+          ]
+        },
+        "rays": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 5"
+          ]
+        },
+        "ring0": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 9"
+          ]
+        },
+        "hoop0": {
+          "rotation": [
+            "query.anim_time * 24",
+            "query.anim_time * 17",
+            0
+          ]
+        },
+        "ring1": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * -14"
+          ]
+        },
+        "hoop1": {
+          "rotation": [
+            "query.anim_time * -19",
+            "query.anim_time * 26",
+            0
+          ]
+        },
+        "ring2": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 22"
+          ]
+        },
+        "hoop2": {
+          "rotation": [
+            "query.anim_time * 13",
+            "query.anim_time * -15",
+            0
+          ]
+        },
+        "arm0": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 0) * 5",
+            0,
+            "math.sin(query.anim_time * 48 + 0) * 5 + (variable.orbs > 0 ? 0.0 : 1.0) * -26"
+          ]
+        },
+        "fore0": {
+          "rotation": [
+            "math.sin(query.anim_time * 66 + 0) * 6",
+            0,
+            "math.sin(query.anim_time * 52 + 0) * 6 + (variable.orbs > 0 ? 0.0 : 1.0) * -48"
+          ]
+        },
+        "orb0": {
+          "rotation": [
+            0,
+            "query.anim_time * 30",
+            0
+          ],
+          "scale": "variable.orbs > 0 ? (variable.cast == 1 ? 1.5 + 0.18 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "arm1": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 47) * 5",
+            0,
+            "math.sin(query.anim_time * 48 + 61) * 5 + (variable.orbs > 1 ? 0.0 : 1.0) * 26"
+          ]
+        },
+        "fore1": {
+          "rotation": [
+            "math.sin(query.anim_time * 66 + 53) * 6",
+            0,
+            "math.sin(query.anim_time * 52 + 71) * 6 + (variable.orbs > 1 ? 0.0 : 1.0) * 48"
+          ]
+        },
+        "orb1": {
+          "rotation": [
+            0,
+            "query.anim_time * 35",
+            0
+          ],
+          "scale": "variable.orbs > 1 ? (variable.cast == 2 ? 1.5 + 0.18 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "arm2": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 94) * 5",
+            0,
+            "math.sin(query.anim_time * 48 + 122) * 5 + (variable.orbs > 2 ? 0.0 : 1.0) * -26"
+          ]
+        },
+        "fore2": {
+          "rotation": [
+            "math.sin(query.anim_time * 66 + 106) * 6",
+            0,
+            "math.sin(query.anim_time * 52 + 142) * 6 + (variable.orbs > 2 ? 0.0 : 1.0) * -48"
+          ]
+        },
+        "orb2": {
+          "rotation": [
+            0,
+            "query.anim_time * 40",
+            0
+          ],
+          "scale": "variable.orbs > 2 ? (variable.cast == 3 ? 1.5 + 0.18 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "arm3": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 141) * 5",
+            0,
+            "math.sin(query.anim_time * 48 + 183) * 5 + (variable.orbs > 3 ? 0.0 : 1.0) * 26"
+          ]
+        },
+        "fore3": {
+          "rotation": [
+            "math.sin(query.anim_time * 66 + 159) * 6",
+            0,
+            "math.sin(query.anim_time * 52 + 213) * 6 + (variable.orbs > 3 ? 0.0 : 1.0) * 48"
+          ]
+        },
+        "orb3": {
+          "rotation": [
+            0,
+            "query.anim_time * 45",
+            0
+          ],
+          "scale": "variable.orbs > 3 ? (variable.cast == 4 ? 1.5 + 0.18 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "arm4": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 188) * 5",
+            0,
+            "math.sin(query.anim_time * 48 + 244) * 5 + (variable.orbs > 4 ? 0.0 : 1.0) * -26"
+          ]
+        },
+        "fore4": {
+          "rotation": [
+            "math.sin(query.anim_time * 66 + 212) * 6",
+            0,
+            "math.sin(query.anim_time * 52 + 284) * 6 + (variable.orbs > 4 ? 0.0 : 1.0) * -48"
+          ]
+        },
+        "orb4": {
+          "rotation": [
+            0,
+            "query.anim_time * 50",
+            0
+          ],
+          "scale": "variable.orbs > 4 ? (variable.cast == 5 ? 1.5 + 0.18 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "arm5": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 235) * 5",
+            0,
+            "math.sin(query.anim_time * 48 + 305) * 5 + (variable.orbs > 5 ? 0.0 : 1.0) * 26"
+          ]
+        },
+        "fore5": {
+          "rotation": [
+            "math.sin(query.anim_time * 66 + 265) * 6",
+            0,
+            "math.sin(query.anim_time * 52 + 355) * 6 + (variable.orbs > 5 ? 0.0 : 1.0) * 48"
+          ]
+        },
+        "orb5": {
+          "rotation": [
+            0,
+            "query.anim_time * 55",
+            0
+          ],
+          "scale": "variable.orbs > 5 ? (variable.cast == 6 ? 1.5 + 0.18 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "arm6": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 282) * 5",
+            0,
+            "math.sin(query.anim_time * 48 + 366) * 5 + (variable.orbs > 6 ? 0.0 : 1.0) * -26"
+          ]
+        },
+        "fore6": {
+          "rotation": [
+            "math.sin(query.anim_time * 66 + 318) * 6",
+            0,
+            "math.sin(query.anim_time * 52 + 426) * 6 + (variable.orbs > 6 ? 0.0 : 1.0) * -48"
+          ]
+        },
+        "orb6": {
+          "rotation": [
+            0,
+            "query.anim_time * 60",
+            0
+          ],
+          "scale": "variable.orbs > 6 ? (variable.cast == 7 ? 1.5 + 0.18 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "arm7": {
+          "rotation": [
+            "math.sin(query.anim_time * 60 + 329) * 5",
+            0,
+            "math.sin(query.anim_time * 48 + 427) * 5 + (variable.orbs > 7 ? 0.0 : 1.0) * 26"
+          ]
+        },
+        "fore7": {
+          "rotation": [
+            "math.sin(query.anim_time * 66 + 371) * 6",
+            0,
+            "math.sin(query.anim_time * 52 + 497) * 6 + (variable.orbs > 7 ? 0.0 : 1.0) * 48"
+          ]
+        },
+        "orb7": {
+          "rotation": [
+            0,
+            "query.anim_time * 65",
+            0
+          ],
+          "scale": "variable.orbs > 7 ? (variable.cast == 8 ? 1.5 + 0.18 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "robe0": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 0) * 4",
+            0,
+            "math.sin(query.anim_time * 52 + 0) * 4"
+          ]
+        },
+        "wing0": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 75 + 0) * -6",
+            "math.sin(query.anim_time * 75 + 0) * -5"
+          ]
+        },
+        "tip0": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 75 + -50) * -7"
+          ]
+        },
+        "robe1": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 60) * 4",
+            0,
+            "math.sin(query.anim_time * 52 + 75) * 4"
+          ]
+        },
+        "wing1": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 75 + 0) * 6",
+            "math.sin(query.anim_time * 75 + 0) * 5"
+          ]
+        },
+        "tip1": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 75 + -50) * 7"
+          ]
+        },
+        "robe2": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 120) * 4",
+            0,
+            "math.sin(query.anim_time * 52 + 150) * 4"
+          ]
+        },
+        "wing2": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 75 + 40) * -6",
+            "math.sin(query.anim_time * 75 + 40) * -5"
+          ]
+        },
+        "tip2": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 75 + -10) * -7"
+          ]
+        },
+        "robe3": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 180) * 4",
+            0,
+            "math.sin(query.anim_time * 52 + 225) * 4"
+          ]
+        },
+        "wing3": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 75 + 40) * 6",
+            "math.sin(query.anim_time * 75 + 40) * 5"
+          ]
+        },
+        "tip3": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 75 + -10) * 7"
+          ]
+        },
+        "robe4": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 240) * 4",
+            0,
+            "math.sin(query.anim_time * 52 + 300) * 4"
+          ]
+        },
+        "wing4": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 75 + 80) * -6",
+            "math.sin(query.anim_time * 75 + 80) * -5"
+          ]
+        },
+        "tip4": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 75 + 30) * -7"
+          ]
+        },
+        "robe5": {
+          "rotation": [
+            "math.sin(query.anim_time * 64 + 300) * 4",
+            0,
+            "math.sin(query.anim_time * 52 + 375) * 4"
+          ]
+        },
+        "wing5": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 75 + 80) * 6",
+            "math.sin(query.anim_time * 75 + 80) * 5"
+          ]
+        },
+        "tip5": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 75 + 30) * 7"
+          ]
+        },
+        "stones": {
+          "rotation": [
+            0,
+            "query.anim_time * 32",
+            0
+          ],
+          "position": [
+            0,
+            "math.sin(query.anim_time * 65) * 5",
+            0
+          ]
+        },
+        "stone0": {
+          "rotation": [
+            0,
+            "query.anim_time * 60",
+            0
+          ],
+          "scale": "variable.form > 0 ? (variable.cast == 9 ? 1.7 + 0.2 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "stone1": {
+          "rotation": [
+            0,
+            "query.anim_time * 60",
+            0
+          ],
+          "scale": "variable.form > 0 ? (variable.cast == 10 ? 1.7 + 0.2 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "stone2": {
+          "rotation": [
+            0,
+            "query.anim_time * 60",
+            0
+          ],
+          "scale": "variable.form > 0 ? (variable.cast == 11 ? 1.7 + 0.2 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "stone3": {
+          "rotation": [
+            0,
+            "query.anim_time * 60",
+            0
+          ],
+          "scale": "variable.form > 1 ? (variable.cast == 12 ? 1.7 + 0.2 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "stone4": {
+          "rotation": [
+            0,
+            "query.anim_time * 60",
+            0
+          ],
+          "scale": "variable.form > 1 ? (variable.cast == 13 ? 1.7 + 0.2 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        },
+        "stone5": {
+          "rotation": [
+            0,
+            "query.anim_time * 60",
+            0
+          ],
+          "scale": "variable.form > 1 ? (variable.cast == 14 ? 1.7 + 0.2 * math.sin(query.anim_time * 900) : 1.0) : 0.0"
+        }
+      }
+    }
+  }
+}
