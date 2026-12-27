@@ -2,7 +2,7 @@
 // Kniff: Sein Gesicht spürt kaum etwas. Wirklich treffen kann man ihn über die Hand, wenn sie am Boden liegt.
 import { system, EasingType } from "@minecraft/server";
 import { empowered } from "./gear.js";
-import { TAU, WARN, KILL_CAUSES, cataclysm, flat, hash, isMace, offset, pick, push, realm, shake, wait, watching } from "./lib.js";
+import { TAU, WARN, KILL_CAUSES, cataclysm, flat, hash, isMace, offset, pick, push, realm, shake, wait, watching, t } from "./lib.js";
 import { Stage, later, rgb, together, WHITE } from "./engine.js";
 import { SHARD_COLORS } from "./shards.js";
 
@@ -61,7 +61,7 @@ export const above = new Stage({
       S.say("ab_sweep"); for (let k = 0; k < 3 + f.phase; k++) { const free = Math.floor(Math.random() * 3), side = k % 2 ? 1 : -1, lanes = [-17, 0, 17].filter((_, i) => i !== free), z = pick(lanes), delay = 40 - 6 * f.phase; S.act("command"); grip(f, offset(S.C, side * 34, 0.5, z), 2.6, "slam"); for (let s = -20; s <= 20; s += 4) S.particle("beam", offset(S.C, s, 0.4, [-17, 0, 17][free]), SAFE); yield* together(S.lines(lanes.map(l => ({ x: S.C.x - side * -30, z: S.C.z + l, dx: -side, dz: 0, len: 60 })), delay, 18, S.tint, 8.4, p => push(p, offset(p.location, side, 0, 0), 1.8, 0.6)), later(delay - 5, (function* () { grip(f, offset(S.C, -side * 34, 0.5, z), 6); S.sound("dash", S.C, 0.5, 10); S.shakeAll(0.6, 0.5); yield* wait(12); })())); S.act("idle"); yield* wait(6); } yield* wait(12);
     },
     *command(S, f) { // Sein Wort ist Gesetz. Wer nicht gehorcht, wird bestraft
-      const list = Object.keys(COMMANDS); let last = ""; for (let k = 0; k < 3 + f.phase; k++) { const order = pick(list.filter(o => o !== last)), time = 46 - 8 * f.phase; last = order; S.act("command"); S.sound("arrive", S.heart(), 0.5 + k * 0.08, 10); S.shakeAll(0.4, 0.4); for (const p of S.fighters()) p.onScreenDisplay.setTitle({ translate: "voyager.ab_do_" + order }, { fadeInDuration: 0, stayDuration: time, fadeOutDuration: 4 });
+      const list = Object.keys(COMMANDS); let last = ""; for (let k = 0; k < 3 + f.phase; k++) { const order = pick(list.filter(o => o !== last)), time = 46 - 8 * f.phase; last = order; S.act("command"); S.sound("arrive", S.heart(), 0.5 + k * 0.08, 10); S.shakeAll(0.4, 0.4); for (const p of S.fighters()) p.onScreenDisplay.setTitle(t("ab_do_" + order, p), { fadeInDuration: 0, stayDuration: time, fadeOutDuration: 4 });
         for (let i = 0; i < time; i++) { if (i % 6 === 0) S.circle(S.C, R * (1 - i / time) + 1, 40, WARN); yield; } S.sound("strike", S.C, 0.6, 10); for (const p of S.fighters()) { const good = COMMANDS[order](p, S); S.particle("flash", offset(p.location, 0, 1, 0), good ? SAFE : WARN); if (good) continue; for (let y = 0; y < 16; y++) S.particle("beam", offset(p.location, 0, y, 0), GOLD); S.hurt(p, 19); shake(p, 1, 0.6); } S.act("idle"); yield* wait(12); } yield* wait(14);
     },
     *genesis(S, f) { // Er wirft mit Welten. Die letzte ist so groß, dass nur der Rand hilft

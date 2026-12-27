@@ -1,6 +1,6 @@
 // Auftakt: Prinzessin Elaria erscheint jedem Spieler einmal in einer Vision hoch über der Oberwelt und bittet um Hilfe.
 import { world, system, EasingType } from "@minecraft/server";
-import { TAU, WARN, t, particle, circle, soundAt, title, alive, watching, cinematic, offset, shake, pick } from "./lib.js";
+import { TAU, WARN, t, particle, circle, soundAt, title, alive, watching, cinematic, offset, shake, pick, hud, chat } from "./lib.js";
 
 const SEEN = "voyager:princess", HEIGHT = 62, LENGTH = 630; // Höhe über dem Boden: der Himmelswürfel (±46) bleibt über den Bäumen und unter den Wolken
 /** @type {[number, string?][]} */
@@ -31,7 +31,7 @@ function vision(players, base) {
   let i = 0; const run = system.runInterval(() => {
     i++; const left = viewers.filter(p => p.isValid && watching.has(p.id)); for (const p of viewers) if (!left.includes(p) && p.isValid) farewell(p); viewers = left;
     if (!viewers.length || i > LENGTH + 20) { system.clearRun(run); viewers.forEach(farewell); return Object.keys(cast).forEach(exit); }
-    const [from, line] = LINES.findLast(([tick]) => i >= tick) ?? []; if (line && (i - from) % 20 === 0) viewers.forEach(p => p.onScreenDisplay.setActionBar(t(line)));
+    const [from, line] = LINES.findLast(([tick]) => i >= tick) ?? []; if (line && (i - from) % 20 === 0) viewers.forEach(p => hud(p, t(line)));
     if (i < 20) for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + i * 0.25, r = 6 * (1 - i / 20); spark("beam", at(Math.cos(a) * r, 1 + r * 0.5, Math.sin(a) * r), k % 2 ? LIGHT : GOLD); } // Sterne sammeln sich
     if (i === 20) { enter("princess", "princess", base); spark("flash", at(0, 1.5, -1), LIGHT); sound("voyager.star", 0.8); }
     if (i === 44) viewers.forEach(p => title(p, t("pr_name"), t("pr_nameS")));
@@ -46,7 +46,7 @@ function vision(players, base) {
     if (i === LENGTH - 24) viewers.forEach(p => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 1, holdTime: 0.4, fadeOutTime: 1.2 } }));
   }, 1);
 }
-const farewell = p => { p.stopMusic(); p.sendMessage(t("pr_quest")); };
+const farewell = p => { p.stopMusic(); chat(p, t("pr_quest")); };
 
 /** Stelle hoch über dem Spieler; undefined, solange er unter der Erde oder nicht in der Oberwelt ist. */
 function stage(p) {

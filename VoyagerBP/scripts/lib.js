@@ -6,7 +6,15 @@ export const ISLAND = { x: 500, y: 100, z: 500 };
 export const WARN = { red: 1, green: .1, blue: .1 };
 export const end = () => world.getDimension("the_end");
 export const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
-export const t = key => ({ translate: "voyager." + key });
+export const t = (key, p) => speak(p, { translate: "voyager." + key });
+export const LANGUAGE = "voyager:lang";
+/** Nachricht in der Sprache aus /settings: Jeder Text steht zusätzlich als de.voyager.… und en.voyager.… in den Sprachdateien. Ohne Wahl gilt die Sprache von Minecraft. */
+export function speak(p, message) {
+  const lang = p?.getDynamicProperty(LANGUAGE); if (!lang) return message;
+  return message.rawtext ? { rawtext: message.rawtext.map(part => speak(p, part)) } : message.translate?.startsWith("voyager.") ? { ...message, translate: lang + "." + message.translate } : message;
+}
+export const hud = (p, message) => p.onScreenDisplay.setActionBar(speak(p, message));
+export const chat = (p, message) => p.sendMessage(speak(p, message));
 export function particle(id, pos, color = { red: 1, green: 1, blue: 1 }, dimension = end()) {
   const vars = new MolangVariableMap();
   vars.setColorRGB("variable.color", color);
@@ -38,7 +46,7 @@ export function cataclysm(c, radius, color, dimension = end()) {
   for (let k = 0; k < 6; k++) system.runTimeout(() => { const at = offset(c, 0, 0.15 + k * 0.03, 0), white = { red: 1, green: 1, blue: 1 }; decal("shock", at, radius * (0.25 + k * 0.15), 24, k % 2 ? white : color, dimension);
     for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + k * 0.7, r = radius * (0.12 + k * 0.13), spot = offset(at, Math.cos(a) * r, 0, Math.sin(a) * r); decal("pillar", offset(spot, 0, 9, 0), 1.8, 18, i % 2 ? white : color, dimension); decal("crack", spot, 4, 60, color, dimension); particle("sparks", offset(spot, 0, 0.6, 0), color, dimension); } }, k * 5 + 1);
 }
-export const title = (p, main, sub) => p.onScreenDisplay.setTitle(main, { fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20, subtitle: sub });
+export const title = (p, main, sub) => p.onScreenDisplay.setTitle(speak(p, main), { fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20, subtitle: speak(p, sub) });
 export const alive = p => p.isValid && p.getGameMode() !== GameMode.Spectator && (p.getComponent("minecraft:health")?.currentValue ?? 0) > 0;
 export const TAU = Math.PI * 2;
 /** Fester Zufallswert je Position: die Insel sieht nach jedem Neuaufbau gleich aus. */
@@ -60,7 +68,7 @@ export function cinematic(players, start, facing, shots) {
   const viewers = new Set(players), scene = {}; // beginnt eine neue Fahrt, endet die alte still
   const show = (p, options) => p.camera.setCamera("minecraft:free", options);
   const drop = () => { for (const p of [...viewers]) if (p.isValid && scenes.get(p.id) !== scene) viewers.delete(p); }, stop = p => { viewers.delete(p); if (p.isValid) release(p); };
-  for (const p of viewers) { scenes.set(p.id, scene); filmed.add(p.id); watching.add(p.id); show(p, { location: start, facingLocation: facing }); p.onScreenDisplay.setActionBar(t("skip")); }
+  for (const p of viewers) { scenes.set(p.id, scene); filmed.add(p.id); watching.add(p.id); show(p, { location: start, facingLocation: facing }); hud(p, t("skip")); }
   let time = 2;
   for (const [ticks, location, facingLocation, easeType] of shots) {
     system.runTimeout(() => { drop(); for (const p of viewers) if (p.isValid) show(p, { location, facingLocation, easeOptions: { easeTime: ticks / 20, easeType } }); }, time);

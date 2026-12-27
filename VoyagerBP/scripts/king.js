@@ -2,7 +2,7 @@
 // Phase 1 Weltenweber (acht Universen, jedes ein Angriff), Phase 2 Das Auge, Phase 3 beide verschmolzen.
 import { world, system, BlockVolume, EasingType, EntityDamageCause, EquipmentSlot, GameMode, ItemStack } from "@minecraft/server";
 import { empowered } from "./gear.js";
-import { TAU, ISLAND, WARN, KILL_CAUSES, particle as glint, circle as ring, soundAt, title, alive, t, flat, offset, push, command, shake, cinematic, watching, wait, pick, hash, smooth, yawTo, isMace, realm, travel, travelling, telegraph, impact, surge, decal, cataclysm } from "./lib.js";
+import { TAU, ISLAND, WARN, KILL_CAUSES, particle as glint, circle as ring, soundAt, title, alive, t, flat, offset, push, command, shake, cinematic, watching, wait, pick, hash, smooth, yawTo, isMace, realm, travel, travelling, telegraph, impact, surge, decal, cataclysm, hud } from "./lib.js";
 import { battles, freedWorlds, fury, haste, nightmare, toughness, victory } from "./progress.js";
 
 // ---------- Einstellungen: hier lässt sich der Kampf leichter oder schwerer machen ----------
@@ -80,7 +80,7 @@ function* buildArena() {
 const onIsland = (pos, id) => id === "minecraft:the_end" && flat(pos, ISLAND) < 60, voyagerWaits = () => world.getDynamicProperty("voyager:open") === true;
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   if (itemStack.typeId !== "voyager:kings_seal" || watching.has(p.id)) return;
-  const s = state(), bar = message => p.onScreenDisplay.setActionBar(message);
+  const s = state(), bar = message => hud(p, message);
   if (s?.open) return bar({ translate: "voyager.portal_open", with: [`${Math.round(s.x)} ${Math.round(s.y)} ${Math.round(s.z)}`] });
   if (!onIsland(p.location, p.dimension.id)) return bar(t("portal_place"));
   if (voyagerWaits()) return bar(t("portal_voyager"));
@@ -153,7 +153,7 @@ const tint = () => TINT[fight?.phase ?? 0];
 const heart = () => offset(king.location, 0, fight.phase ? 12 : 14, 0);
 const nearest = () => fighters().sort((a, b) => flat(a.location, king.location) - flat(b.location, king.location))[0];
 const hurt = (p, amount) => p.applyDamage(amount > 19 ? amount : Math.min(19, Math.round(amount * POWER[fight?.phase ?? 0] * fury())), { cause: EntityDamageCause.magic, damagingEntity: king });
-const say = key => { for (const p of fighters()) p.onScreenDisplay.setActionBar(t(key)); };
+const say = key => { for (const p of fighters()) hud(p, t(key)); };
 const clamp = (pos, radius = RADIUS - 8) => { const d = flat(pos, CENTER), k = d > radius ? radius / d : 1; return { x: CENTER.x + (pos.x - CENTER.x) * k, y: FLOOR, z: CENTER.z + (pos.z - CENTER.z) * k }; };
 const around = (pos, r) => { const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * r; return clamp({ x: pos.x + Math.cos(a) * d, y: FLOOR, z: pos.z + Math.sin(a) * d }, RADIUS - 2); };
 const mark = (pos, delay, dmg, color, more = {}) => { telegraph({ ...pos, y: FLOOR }, more.r ?? 3, delay, realm()); fight.marks.push({ ...pos, y: FLOOR, at: fight.tick + delay, r: 3, dmg, color, ...more }); };
@@ -351,8 +351,8 @@ function nextMove() {
 }
 function begin(name) {
   const u = U.find(x => x.name === name), s = STONES.find(x => x.name === name); fight.last = name; fight.job = ATTACKS[name](u ?? s); put("cast", u ? u.i + 1 : s ? s.i + 9 : 0);
-  if (s) { sound("voyager.star", heart(), 0.6 + s.i * 0.1, 10); particle("flash", offset(heart(), 0, 11, 0), s.color); for (const p of fighters()) { fog(p, "u" + s.sky); p.onScreenDisplay.setActionBar(t("k_" + name)); } }
-  if (u) for (const p of fighters()) { fog(p, "u" + u.i); if (fight.phase === 0) p.onScreenDisplay.setActionBar(t("k_u" + u.i)); } // der Himmel nimmt die Farbe der Welt an
+  if (s) { sound("voyager.star", heart(), 0.6 + s.i * 0.1, 10); particle("flash", offset(heart(), 0, 11, 0), s.color); for (const p of fighters()) { fog(p, "u" + s.sky); hud(p, t("k_" + name)); } }
+  if (u) for (const p of fighters()) { fog(p, "u" + u.i); if (fight.phase === 0) hud(p, t("k_u" + u.i)); } // der Himmel nimmt die Farbe der Welt an
 }
 /** Trugbilder und Mauern auflösen. */
 function dispel() { for (const e of fight.shades) if (e.isValid) e.remove(); for (const pos of fight.glass) { const b = realm().getBlock(pos); if (b?.typeId === GLASS) b.setType("minecraft:air"); } fight.shades = []; fight.glass = []; }
@@ -365,7 +365,7 @@ function transform() {
 function shatter(u) {
   put("orbs", fight.orbs); const c = offset(heart(), (u.i % 2 ? 1 : -1) * 8, 9 - (u.i >> 1) * 5, 0); sound("voyager.shatter", c, 0.9 + Math.random() * 0.2, 10); for (let i = 0; i < 3; i++) particle("flash", c, i ? u.color : WHITE);
   for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, r = Math.random() * 5; particle("beam", offset(c, Math.cos(a) * r, Math.random() * 8 - 4, Math.sin(a) * r), u.color); }
-  for (const p of fighters()) { shake(p, 0.6, 0.5); p.onScreenDisplay.setActionBar({ translate: "voyager.k_broken", with: { rawtext: [{ text: String(fight.orbs) }] } }); }
+  for (const p of fighters()) { shake(p, 0.6, 0.5); hud(p, { translate: "voyager.k_broken", with: { rawtext: [{ text: String(fight.orbs) }] } }); }
   if (fight.last === u.name) { finish(); fight.cooldown = 30; }
 }
 function keepSky() {
@@ -387,7 +387,7 @@ function entrance() {
   system.runTimeout(() => { arriving = false; if (isOpen() && fighters().length) start(true); }, 100);
 }
 function start(staged = false) {
-  king = realm().spawnEntity(KING, CENTER); fight = newFight(); const freed = freedWorlds(); if (freed) { king.getComponent("minecraft:health").setCurrentValue(PHASE_HP[0] + PER_WORLD * 8 - 75 * freed); system.runTimeout(() => { for (const p of fighters()) p.onScreenDisplay.setActionBar({ translate: "voyager.k_freed", with: [String(freed)] }); }, 130); } // befreite Weltensplitter fehlen ihm
+  king = realm().spawnEntity(KING, CENTER); fight = newFight(); const freed = freedWorlds(); if (freed) { king.getComponent("minecraft:health").setCurrentValue(PHASE_HP[0] + PER_WORLD * 8 - 75 * freed); system.runTimeout(() => { for (const p of fighters()) hud(p, { translate: "voyager.k_freed", with: [String(freed)] }); }, 130); } // befreite Weltensplitter fehlen ihm
   fight.hold = CENTER; fight.yaw = 0; fight.last = "roar"; sound("voyager.arrive", CENTER, 0.7, 10); for (let i = 0; i < 4; i++) particle("flash", offset(CENTER, 0, 6 + i * 4, 0), tint());
   fight.job = (function* () {
     if (staged) { put("orbs", 0); yield* wait(24); for (const u of U) { put("orbs", u.i + 1); sound("voyager.star", heart(), 0.6 + u.i * 0.1); particle("flash", offset(heart(), (u.i % 2 ? 1 : -1) * 8, 9 - (u.i >> 1) * 5, 0), u.color); yield* wait(9); } yield* wait(8); }
@@ -401,7 +401,7 @@ function mood(p, m) { if (moods.get(p.id) === m) return; moods.set(p.id, m); fog
 const hush = () => { for (const p of fighters()) for (const id of ["beam", "charge", "pull"]) command(p, "stopsound @s voyager." + id); };
 
 function tick() {
-  if (fight.dying) return; const target = nearest(); if (!target) return;
+  if (fight.dying) return; const target = nearest(); if (!target) return king.clearVelocity(); // wie in main.js
   const hp = king.getComponent("minecraft:health").currentValue; if (hp <= 0) return; fight.tick++; for (const p of fighters()) fight.team.add(p.id);
   const phase = PHASE_HP.filter(h => hp <= h).length;
   if (phase > fight.phase) {
@@ -439,7 +439,7 @@ system.runInterval(() => {
   if (s) { // Portal in der Welt des Beschwörers
     const w = world.getDimension(s.d), near = w.getPlayers().filter(p => alive(p) && Math.hypot(p.location.x - s.x, p.location.y - s.y, p.location.z - s.z) < 48);
     if (near.length && s.open) { if (!s.ready && !near.some(p => watching.has(p.id))) setState({ ...s, ready: true }); if (s.ready) { keepPortal(w, s); const sealed = onIsland(s, s.d) && voyagerWaits(); // erst der Voyager, dann der König
-      near.filter(p => touches(p, s)).forEach(p => sealed ? p.onScreenDisplay.setActionBar(t("portal_voyager")) : travel(p, prepareArena, GATE, d, offset(CENTER, 0, 8, 0))); } }
+      near.filter(p => touches(p, s)).forEach(p => sealed ? hud(p, t("portal_voyager")) : travel(p, prepareArena, GATE, d, offset(CENTER, 0, 8, 0))); } }
     else if (near.length) w.getEntities({ type: PORTAL, location: s, maxDistance: 6 }).forEach(e => e.remove());
   }
   for (const p of world.getAllPlayers()) {
@@ -503,7 +503,7 @@ function finale() {
       if (++j < 50 && j % 2) for (const [r, y] of [[j * 1.1, 0], [j * 0.8, j * 0.45], [j * 0.8, -j * 0.3]]) circle(c, r, 48, U[(j >> 1) % 8].color, Math.max(FLOOR + 0.3, c.y + y));
       if (j < 16) particle("flash", offset(c, Math.random() * 20 - 10, Math.random() * 16 - 8, Math.random() * 20 - 10), U[j % 8].color);
       if (j > 50) for (const u of U) { const a = u.i / 8 * TAU, r = 4 + (j - 50) * 0.24, q = offset(c, Math.cos(a) * r, (j - 50) * 0.2, Math.sin(a) * r); particle("beam", q, u.color); if (j % 5 === 0) particle("flash", q, u.color); }
-      if (j === 100) { for (const p of viewers) if (p.isValid) p.onScreenDisplay.setActionBar(t("k_free")); sound("beacon.activate", c, 1.4, 10); } if (j > 170) system.clearRun(after);
+      if (j === 100) { for (const p of viewers) if (p.isValid) hud(p, t("k_free")); sound("beacon.activate", c, 1.4, 10); } if (j > 170) system.clearRun(after);
     }, 1);
   }, 1);
 }

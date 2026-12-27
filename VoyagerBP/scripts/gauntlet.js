@@ -1,6 +1,6 @@
 // Handschuh der Ursteine: sechs Kräfte. Benutzen löst aus, Schleichen + Benutzen wechselt den Stein.
 import { world, system, EntityDamageCause } from "@minecraft/server";
-import { t, alive, offset, particle, circle, push, soundAt, watching } from "./lib.js";
+import { t, alive, offset, particle, circle, push, soundAt, watching, hud } from "./lib.js";
 import { rgb } from "./engine.js";
 
 const MODE = "voyager:glove", DAMAGE = 45, NEAR = 12, GLASS = "minecraft:light_blue_stained_glass";
@@ -28,8 +28,8 @@ const POWERS = {
   },
 };
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
-  if (itemStack.typeId !== "voyager:stone_glove" || watching.has(p.id) || !alive(p)) return; let mode = Number(p.getDynamicProperty(MODE) ?? 0) % STONES.length; const bar = key => p.onScreenDisplay.setActionBar(t(key));
+  if (itemStack.typeId !== "voyager:stone_glove" || watching.has(p.id) || !alive(p)) return; let mode = Number(p.getDynamicProperty(MODE) ?? 0) % STONES.length; const bar = key => hud(p, t(key));
   if (p.isSneaking) { mode = (mode + 1) % STONES.length; p.setDynamicProperty(MODE, mode); p.playSound("voyager.star", { volume: 0.5, pitch: 0.7 + mode * 0.12 }); return bar("glove_" + STONES[mode].name); }
-  const s = STONES[mode], key = p.id + "|" + s.name, left = (ready.get(key) ?? 0) - system.currentTick; if (left > 0) return p.onScreenDisplay.setActionBar({ translate: "voyager.glove_wait", with: [String(Math.ceil(left / 20))] });
+  const s = STONES[mode], key = p.id + "|" + s.name, left = (ready.get(key) ?? 0) - system.currentTick; if (left > 0) return hud(p, { translate: "voyager.glove_wait", with: [String(Math.ceil(left / 20))] });
   let done; try { done = POWERS[s.name](p, s.color); } catch { done = false; /* Rand der Welt oder nicht geladen */ } if (done === false) return bar("glove_no"); ready.set(key, system.currentTick + s.cooldown); bar("glove_" + s.name); soundAt(p.dimension, "voyager.cast", p.location, 0.8 + mode * 0.1, 2);
 });

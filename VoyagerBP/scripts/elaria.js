@@ -1,7 +1,7 @@
 // Die verdorbene Elaria: Der Schatten des Königs hat die Prinzessin in seiner Gewalt. Ziel ist, sie zu befreien, nicht sie zu töten.
 // Kniff: Sinkt ihre Kraft, erscheinen drei Fesselkristalle. Nur wer die Kristalle zerstört, sprengt eine der drei Ketten.
 import { system, EasingType } from "@minecraft/server";
-import { TAU, WARN, KILL_CAUSES, realm, flat, hash, offset, pick, push, shake, smooth, t, wait, yawTo } from "./lib.js";
+import { TAU, WARN, KILL_CAUSES, realm, flat, hash, offset, pick, push, shake, smooth, t, wait, yawTo, hud } from "./lib.js";
 import { Stage, rgb, together, later, WHITE } from "./engine.js";
 import { empowered } from "./gear.js";
 import { toughness } from "./progress.js";
@@ -17,7 +17,7 @@ function* bound(S, f) {
     if (i % 34 === 20) for (const p of S.groups(5)) S.mark(S.clamp(p.location), 24, 10, TINT[1], { comet: true, r: 2.8 }); if (i % 90 === 70) for (const { e } of left) for (const p of S.fighters()) if (flat(p.location, e.location) < 5) { S.hurt(p, 7); push(p, e.location, 1.3, 0.4); } yield;
   }
   const broken = !f.crystals.some(c => c.e.isValid); for (const { e } of f.crystals) if (e.isValid) e.remove(); f.crystals = []; f.minions = f.minions.filter(e => e.isValid); f.bound = false; f.speed = undefined;
-  if (broken) { f.chains--; S.put("chains", f.chains); S.sound("shatter", S.heart(), 0.8, 10); S.burst(S.heart(), LIGHT, 6); S.shakeAll(1, 1); for (const p of S.fighters()) p.onScreenDisplay.setActionBar(f.chains ? { translate: "voyager.el_chain", with: [String(f.chains)] } : t("el_last")); S.act("stun"); yield* wait(60); if (!f.chains) system.run(() => { f.freed = true; S.defeat(); }); }
+  if (broken) { f.chains--; S.put("chains", f.chains); S.sound("shatter", S.heart(), 0.8, 10); S.burst(S.heart(), LIGHT, 6); S.shakeAll(1, 1); for (const p of S.fighters()) hud(p, f.chains ? { translate: "voyager.el_chain", with: [String(f.chains)] } : t("el_last")); S.act("stun"); yield* wait(60); if (!f.chains) system.run(() => { f.freed = true; S.defeat(); }); }
   else { S.boss.getComponent("minecraft:health").setCurrentValue(Math.min(S.def.hp, S.health() + 260)); S.say("el_fail"); S.sound("roar", S.heart(), 1.4, 8); yield* wait(20); }
 }
 const floorLines = (S, n, spin) => Array.from({ length: n }, (_, k) => { const a = spin + k / n * TAU; return { x: S.boss.location.x, z: S.boss.location.z, dx: Math.cos(a), dz: Math.sin(a), len: 40 }; });

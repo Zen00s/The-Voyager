@@ -12,7 +12,7 @@ Die `.mcaddon`-Datei der [neuesten Version](https://github.com/Zen00s/The-Voyage
 2. Vier Sternenstahl um einen Kompass legen: Der Sternenkompass bringt dich in den Sternenpalast.
 3. Der Chat nennt immer das nächste Ziel.
 
-Im Spiel: `/patchnotes` zeigt alle Neuerungen, `/voyager:debug` (Operator) schaltet Tore und Standbilder.
+Im Spiel: `/settings` stellt Deutsch oder Englisch ein, `/patchnotes` zeigt alle Neuerungen, `/voyager:debug` (Operator) schaltet Tore und Standbilder.
 
 ## Ordner
 - `VoyagerBP`, `VoyagerRP`: Verhaltens- und Ressourcenpaket

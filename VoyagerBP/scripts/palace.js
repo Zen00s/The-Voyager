@@ -1,7 +1,7 @@
 // Elarias Sternenpalast: sichere Basis im Multiversum mit Händler, Trophäen und den Toren zu allen neuen Bossen.
 // Hinein und hinaus geht es mit dem Sternenkompass.
 import { world, system, EasingType } from "@minecraft/server";
-import { TAU, realm, t, flat, offset, title, alive, hash, cinematic, watching, pick, travel, particle, circle, soundAt } from "./lib.js";
+import { TAU, realm, t, flat, offset, title, alive, hash, cinematic, watching, pick, travel, particle, circle, soundAt, hud, chat } from "./lib.js";
 import { builder, keepGate, keepSky, mood, places, rgb, stages, touches, Stage, WHITE } from "./engine.js";
 import { collectPages, isBeaten, locked, pagesFound, recall, shown, tellGoal } from "./progress.js";
 import "./warden.js"; import "./tides.js"; import "./shards.js"; import "./elaria.js"; import "./firststar.js"; import { owns, touch } from "./globe.js";
@@ -56,7 +56,7 @@ function goHome(p) {
 }
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   if (itemStack.typeId !== "voyager:star_compass" || watching.has(p.id)) return; if (inside(p)) return void goHome(p);
-  if (places.some(at => at(p)) || p.hasTag("voyager_king") || p.hasTag("voyager_arena")) return p.onScreenDisplay.setActionBar(t("compass_busy")); // kein Ausweg mitten im Kampf
+  if (places.some(at => at(p)) || p.hasTag("voyager_king") || p.hasTag("voyager_arena")) return hud(p, t("compass_busy")); // kein Ausweg mitten im Kampf
   const { x, y, z } = p.location; p.setDynamicProperty(HOME, JSON.stringify({ x, y, z, d: p.dimension.id })); visit(p);
 });
 
@@ -64,7 +64,7 @@ const stageOf = id => stages.find(s => s.id === id), told = new Map(); world.aft
 function tour(p) {
   p.setDynamicProperty(SEEN, true); const at = (x, y, z) => offset(C, x, y, z); p.addEffect("resistance", 260, { amplifier: 4, showParticles: false });
   cinematic([p], at(46, 26, 52), at(0, 8, 0), [[80, at(-34, 16, 40), at(0, 9, 0), EasingType.InOutSine], [50, at(-8, 5, 19), at(0, 5, -7), EasingType.InOutCubic], [50, at(8, 4, 10), at(-20, 5, -10), EasingType.InOutSine]]); title(p, t("palace"), t("palaceS"));
-  system.runTimeout(() => { if (p.isValid) p.sendMessage(t("palace_help")); }, 190);
+  system.runTimeout(() => { if (p.isValid) chat(p, t("palace_help")); }, 190);
 }
 system.runInterval(() => {
   const d = realm(), here = d.getPlayers().filter(p => inside(p) && alive(p)); if (!here.length) { greeted.clear(); if (ready && ![...world.getAllPlayers()].some(p => inside(p) || watching.has(p.id)) && world.tickingAreaManager.hasTickingArea(AREA) && ++quiet > 40) { quiet = 0; ready = undefined; world.tickingAreaManager.removeTickingArea(AREA); } return; }
@@ -81,11 +81,11 @@ system.runInterval(() => {
     p.addEffect("night_vision", 400, { showParticles: false }); mood(p, "palace", "realm_palace"); if (!p.getDynamicProperty(SEEN) && !watching.has(p.id)) tour(p);
     if (p.location.y < AT.y - 14) { p.addEffect("slow_falling", 60, { showParticles: false }); p.teleport(offset(START, 0, 1, 0)); }
     if (touches(p, EXIT)) { goHome(p); continue; }
-    const fresh = collectPages(p); if (fresh) { p.sendMessage({ translate: "voyager.pages", with: [String(pagesFound())] }); p.playSound("voyager.star", { volume: 1, pitch: 1 }); }
+    const fresh = collectPages(p); if (fresh) { chat(p, { translate: "voyager.pages", with: [String(pagesFound())] }); p.playSound("voyager.star", { volume: 1, pitch: 1 }); }
     const goal = [...GATES, ...PADS].map(g => ({ g, far: flat(p.location, g.at) })).sort((a, b) => a.far - b.far)[0], { g, far } = goal;
-    if (shown("globe") && flat(p.location, GLOBE) < 3.2 && p.location.y < C.y + 5) { if (p.isSneaking) touch(p); else if (!watching.has(p.id)) p.onScreenDisplay.setActionBar(t(owns(p) ? "globe_own" : isBeaten("human") ? "globe_above" : "globe_human")); } // schleichen statt berühren: So löst niemand den Kampf aus Versehen aus
-    else if (far < 7 && !watching.has(p.id)) { const need = locked(g.id); p.onScreenDisplay.setActionBar(need ? t(need) : { rawtext: [t("gate_" + g.id), { text: isBeaten(g.id) ? " §6✔" : "" }] }); if (!need && far < (g.id.startsWith("shard") ? 1.2 : 1.9) && p.location.y < C.y + 8 && !told.has(p.id)) { told.set(p.id, 1); system.runTimeout(() => told.delete(p.id), 60); stageOf(g.id)?.enter(p); } }
-    else if (shown("princess") && flat(p.location, THRONE) < 6) p.onScreenDisplay.setActionBar(t("el_thanks"));
+    if (shown("globe") && flat(p.location, GLOBE) < 3.2 && p.location.y < C.y + 5) { if (p.isSneaking) touch(p); else if (!watching.has(p.id)) hud(p, t(owns(p) ? "globe_own" : isBeaten("human") ? "globe_above" : "globe_human")); } // schleichen statt berühren: So löst niemand den Kampf aus Versehen aus
+    else if (far < 7 && !watching.has(p.id)) { const need = locked(g.id); hud(p, need ? t(need) : { rawtext: [t("gate_" + g.id), { text: isBeaten(g.id) ? " §6✔" : "" }] }); if (!need && far < (g.id.startsWith("shard") ? 1.2 : 1.9) && p.location.y < C.y + 8 && !told.has(p.id)) { told.set(p.id, 1); system.runTimeout(() => told.delete(p.id), 60); stageOf(g.id)?.enter(p); } }
+    else if (shown("princess") && flat(p.location, THRONE) < 6) hud(p, t("el_thanks"));
   }
 }, 10);
 let quiet = 0; const greeted = new Set();

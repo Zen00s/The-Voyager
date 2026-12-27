@@ -1,6 +1,6 @@
 // Gemeinsamer Fortschritt der Welt: besiegte Bosse, Beute je Spieler, Stärke nach Spielerzahl, Albtraum-Modus.
 import { world, system, EquipmentSlot, ItemStack } from "@minecraft/server";
-import { t, alive } from "./lib.js";
+import { t, alive, hud, chat, title } from "./lib.js";
 
 const DONE = "voyager:done", OWED = "voyager:owed", WON = "voyager:won_", NIGHTMARE = "voyager:nightmare", SWITCHES = "voyager:switches";
 const PER_PLAYER = 0.5, NIGHT_TOUGH = 1.5, NIGHT_DAMAGE = 1.3; // je zusätzlichem Mitspieler hält der Boss 50 % mehr aus
@@ -35,7 +35,7 @@ export function nextGoal() {
   const done = beaten(), has = x => done.includes(x); for (const id of ["warden", "tides", "voyager", "king", "elaria"]) if (!has(id)) return "goal_" + id;
   return freedWorlds() < WORLDS ? "goal_shards" : pagesFound() < 6 ? "goal_books" : ["firststar", "human", "above"].filter(id => !has(id)).map(id => "goal_" + id)[0];
 }
-export const tellGoal = p => { const goal = nextGoal(); if (goal) p.sendMessage(t(goal)); };
+export const tellGoal = p => { const goal = nextGoal(); if (goal) chat(p, t(goal)); };
 /** Siege von vor 3.0 wurden nicht gespeichert. Was es nur als Beute gibt, beweist sie. */
 const PROOF = { voyager: ["voyager:voyager_core", "voyager:void_blade", "voyager:kings_seal", "voyager:king_core"], king: ["voyager:king_core"] };
 export function recall(p) {
@@ -84,7 +84,7 @@ function payOut(p) {
   for (const [id, count] of items) for (let left = count; left > 0;) {
     const item = new ItemStack(id, 1); item.amount = Math.min(left, item.maxAmount); left -= item.amount; const rest = bag ? bag.addItem(item) : item; if (rest) p.dimension.spawnItem(rest, p.location);
   }
-  p.playSound("random.levelup", { volume: 0.7, pitch: 1.2 }); p.sendMessage(t("loot"));
+  p.playSound("random.levelup", { volume: 0.7, pitch: 1.2 }); chat(p, t("loot"));
 }
 system.runInterval(() => {
   for (const p of world.getAllPlayers()) { payOut(p); if (p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Head)?.typeId === "voyager:star_crown") for (const e of ["regeneration", "night_vision"]) p.addEffect(e, 300, { showParticles: false }); }
@@ -95,7 +95,7 @@ system.runInterval(() => {
 export const battles = [];
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   if (itemStack.typeId !== "voyager:nightmare_heart") return;
-  if (battles.some(busy => busy())) return p.onScreenDisplay.setActionBar(t("nm_busy"));
+  if (battles.some(busy => busy())) return hud(p, t("nm_busy"));
   const on = !nightmare(); world.setDynamicProperty(NIGHTMARE, on);
-  for (const q of world.getAllPlayers()) { q.onScreenDisplay.setTitle(t(on ? "nm_on" : "nm_off"), { fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20, subtitle: t(on ? "nm_onS" : "nm_offS") }); q.playSound(on ? "voyager.creak" : "beacon.deactivate", { volume: 1, pitch: 0.8 }); }
+  for (const q of world.getAllPlayers()) { title(q, t(on ? "nm_on" : "nm_off"), t(on ? "nm_onS" : "nm_offS")); q.playSound(on ? "voyager.creak" : "beacon.deactivate", { volume: 1, pitch: 0.8 }); }
 });

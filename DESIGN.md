@@ -92,3 +92,7 @@ Wunsch: Nach dem Ersten Stern steht im Palast ein Globus der Minecraft-Welt. Ein
 - **Der Namenlose** (`above.js`, 700/−700): Arena = seine offene Hand. 8000 Leben, Gesicht nimmt 40 %, die Hand am Boden vollen, gebrochen doppelten Schaden. Die Hand ist ein eigenes Wesen (`one_hand`) und gibt Treffer weiter.
 - **Bauen:** Modelle `build/above.js`, Texte `build/above-texts.js`, Himmel 6 und 7, Musik `above`. **Prüfen:** `node build/test-above.mjs human|above|globe [Spieler]` und `node build/test-chaos.mjs human|above`.
 - Der Name des letzten Bosses gilt seit 3.2.1; im Code heißt er `the_one` (Wesen) und `above` (Kampf).
+
+## Sprache (ab 3.3.0)
+
+`/settings` (`settings.js`): Jeder Spieler wählt Deutsch oder Englisch, gespeichert in `voyager:lang` am Spieler; ohne Wahl gilt die Sprache von Minecraft. `build/packs.js` schreibt dafür jeden `voyager.`-Text zusätzlich als `de.voyager.…` und `en.voyager.…` in beide Sprachdateien, `speak` in `lib.js` wählt den passenden. **Texte deshalb nur über `hud`, `chat`, `title` und in Menüs `t(key, p)` ausgeben.** Bücher, Gegenstands- und Bossnamen kann das Spiel nicht je Spieler umstellen.

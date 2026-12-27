@@ -1,5 +1,5 @@
 import { world, system, BlockVolume, EasingType, EntityDamageCause } from "@minecraft/server";
-import { TAU, ISLAND, WARN, KILL_CAUSES, end, flat, t, particle as glint, circle, soundAt, title, alive, hash, smooth, watching, cinematic, offset, command, shake, push, wait, pick, yawTo, isMace, realm, telegraph, impact, surge, cataclysm } from "./lib.js";
+import { TAU, ISLAND, WARN, KILL_CAUSES, end, flat, t, particle as glint, circle, soundAt, title, alive, hash, smooth, watching, cinematic, offset, command, shake, push, wait, pick, yawTo, isMace, realm, telegraph, impact, surge, cataclysm, hud } from "./lib.js";
 import { battles, fury, haste, nightmare, toughness, victory } from "./progress.js";
 import { empowered } from "./gear.js";
 import { inKingArena } from "./king.js";
@@ -9,6 +9,7 @@ import "./palace.js";
 import "./gauntlet.js";
 import "./debug.js";
 import "./patchnotes.js";
+import "./settings.js";
 
 // ---------- Einstellungen: hier lässt sich der Kampf leichter oder schwerer machen ----------
 const HOLE = { x: 64, y: 130, z: 0 };        // schwarzes Loch über der Hauptinsel
@@ -155,7 +156,7 @@ async function enter(p) {
     p.removeEffect("levitation");
     p.addEffect("slow_falling", 60, { showParticles: false });
     p.teleport(LANDING, { facingLocation: { x: CENTER.x, y: FLOOR + 4, z: CENTER.z } });
-    if (!isOpen()) p.onScreenDisplay.setActionBar(t("calm"));
+    if (!isOpen()) hud(p, t("calm"));
   } catch (e) { console.error("Voyager-Eintritt: " + e); } finally { entering.delete(p.id); }
 }
 function leave(p) {
@@ -177,7 +178,7 @@ const hurt = (p, amount) => p.applyDamage(Math.max(amount, Math.min(19, Math.rou
 const chest = () => ({ x: boss.location.x, y: boss.location.y + 6 * size(), z: boss.location.z });
 const nearest = () => fighters().sort((a, b) => flat(a.location, boss.location) - flat(b.location, boss.location))[0];
 const color = () => COLORS[fight.phase];
-const actionBar = key => { for (const p of fighters()) p.onScreenDisplay.setActionBar(t(key)); };
+const actionBar = key => { for (const p of fighters()) hud(p, t(key)); };
 const grounded = p => p.location.y < FLOOR + 0.6;
 function clampToArena(pos, radius = edge() - 7) {
   const d = flat(pos, CENTER), k = d > radius ? radius / d : 1;
@@ -418,7 +419,7 @@ function crumble(stage) {
   const fill = (x, y1, y2, z, r, block) => d.fillBlocks(new BlockVolume({ x: ARENA.x + x - r, y: ARENA.y + y1, z: ARENA.z + z - r }, { x: ARENA.x + x + r, y: ARENA.y + y2, z: ARENA.z + z + r }), block);
   for (let x = -RADIUS - 2; x <= RADIUS + 2; x++) for (let z = -RADIUS - 2; z <= RADIUS + 2; z++) { const r = Math.hypot(x, z), a = Math.atan2(z, x); if (r <= RADIUS + 2 && r > rim(stage, a)) gone.push({ x, z, order: hash(Math.round(a * 5), stage) * 40 - r + hash(x, z) * 3 }); }
   gone.sort((a, b) => a.order - b.order); // ganze Abschnitte stürzen nacheinander ab, von außen nach innen
-  for (const p of fighters()) p.onScreenDisplay.setActionBar(t("crumble"));
+  for (const p of fighters()) hud(p, t("crumble"));
   sound("voyager.creak", CENTER, 0.7, 10);
   let tick = 0;
   const run = system.runInterval(() => {
@@ -499,7 +500,7 @@ function haunt(p) {
 function announce() { for (const p of fighters()) title(p, t("name"), t(nightmare() ? "nm_fight" : "p0")); }
 function tickBoss() {
   if (fight.dying) return;
-  const target = nearest(); if (!target) return;
+  const target = nearest(); if (!target) return boss.clearVelocity(); // sonst fliegt er weiter und das Zurücksetzen findet ihn nicht mehr
   const hp = boss.getComponent("minecraft:health").currentValue; if (hp <= 0) return;
   fight.tick++; for (const p of fighters()) team.add(p.id);
   const phase = PHASE_HP.filter(h => hp <= h).length;
@@ -614,7 +615,7 @@ world.beforeEvents.entityHurt.subscribe(e => {
 function reflect(p, damage) {
   if (!p.isValid || !boss?.isValid) return;
   particle("flash", p.location, WARN); sound("voyager.reflect", p.location);
-  if (p.typeId === "minecraft:player") p.onScreenDisplay.setActionBar(t("mace"));
+  if (p.typeId === "minecraft:player") hud(p, t("mace"));
   push(p, boss.location, 2.2, 0.6);
   p.applyDamage(damage, { cause: EntityDamageCause.magic, damagingEntity: boss }); // genau der eigene Schlag, ohne Verstärkung
 }
@@ -673,7 +674,7 @@ function finale() {
       if (++j < 45) for (const [r, y] of [[j * 1.1, 0], [j * 0.8, j * 0.45], [j * 0.8, -j * 0.3]]) if (j % 2) circle(c, r, 48, COLORS[(j >> 1) % 3], Math.max(FLOOR + 0.3, c.y + y));
       if (j < 12) particle("flash", offset(c, Math.random() * 16 - 8, Math.random() * 12 - 6, Math.random() * 16 - 8), COLORS[j % 3]);
       if (j > 40) { const star = offset(c, 0, (j - 40) ** 1.35 * 0.09, 0); particle("flash", star, COLORS[0]); particle("glow", offset(star, 0, -1.5, 0), COLORS[0]); } // ein letzter Stern steigt auf
-      if (j === 95) { for (const p of viewers) if (p.isValid) p.onScreenDisplay.setActionBar(t("laststar")); sound("beacon.activate", c, 1.6, 10); }
+      if (j === 95) { for (const p of viewers) if (p.isValid) hud(p, t("laststar")); sound("beacon.activate", c, 1.6, 10); }
       if (j > 155) system.clearRun(after);
     }, 1);
   }, 1);
@@ -703,7 +704,7 @@ const coreReady = new Map();
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   const core = CORES[itemStack.typeId]; if (!core) return;
   let mode = Number(p.getDynamicProperty(MODE) ?? 0) % core.modes;
-  const tell = key => p.onScreenDisplay.setActionBar(t(key));
+  const tell = key => hud(p, t(key));
   if (p.isSneaking) {
     p.setDynamicProperty(MODE, mode = (mode + 1) % core.modes);
     p.playSound(mode ? "beacon.deactivate" : "beacon.activate", { pitch: 1.2 + mode * 0.3 });

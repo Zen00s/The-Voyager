@@ -3,7 +3,7 @@
 import { world, system, BlockVolume, EasingType, EntityDamageCause } from "@minecraft/server";
 import { empowered } from "./gear.js";
 import { battles, fury, haste, nightmare, toughness, victory } from "./progress.js";
-import { TAU, WARN, KILL_CAUSES, realm, particle as glint, circle as ring, soundAt, title, alive, t, flat, offset, push, command, shake, cinematic, watching, wait, pick, yawTo, isMace, travel, telegraph, impact, surge, decal, cataclysm } from "./lib.js";
+import { TAU, WARN, KILL_CAUSES, realm, particle as glint, circle as ring, soundAt, title, alive, t, flat, offset, push, command, shake, cinematic, watching, wait, pick, yawTo, isMace, travel, telegraph, impact, surge, decal, cataclysm, hud } from "./lib.js";
 
 export const rgb = (red, green, blue) => ({ red, green, blue }), WHITE = rgb(1, 1, 1), MINION = "voyager_minion";
 const MAX_HIT = 60, MACE_MIN = 12, SKY = "voyager:realm_sky", EXIT = "voyager:portal", AREA = "voyager_realm_", TAG = "voyager_realm";
@@ -65,7 +65,7 @@ export class Stage {
   particle(id, pos, color = WHITE) { glint(id, pos, color, realm()); }
   circle(pos, radius, count, color, y = this.floor + 0.2) { ring(pos, radius, count, color, y, realm()); }
   sound(id, pos = this.C, pitch = 1, volume = 8) { soundAt(realm(), id.includes(".") ? id : "voyager." + id, pos, pitch, volume); }
-  say(key) { for (const p of this.fighters()) p.onScreenDisplay.setActionBar(t(key)); }
+  say(key) { for (const p of this.fighters()) hud(p, t(key)); }
   ray(from, to, color, id = "beam", step = 1.6) { const n = Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z) || 1; for (let s = 0; s < n; s += step) this.particle(id, { x: from.x + (to.x - from.x) * s / n, y: from.y + (to.y - from.y) * s / n, z: from.z + (to.z - from.z) * s / n }, color); }
   /** Wuchtiger Schlag auf den Boden. */
   slam(pos, r, color = this.tint) { impact({ ...pos, y: this.floor }, r, color, realm()); }

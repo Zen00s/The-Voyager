@@ -1,7 +1,7 @@
 // Acht Weltensplitter: je ein Parkour, ein Reihenfolge-Rätsel, eine Schatztruhe und ein eigener Wächter.
 // Jeder besiegte Wächter gibt eine Welt frei und schwächt damit den König (progress.js, king.js).
 import { world, system, EasingType, ItemStack } from "@minecraft/server";
-import { TAU, WARN, realm, alive, flat, hash, offset, pick, push, shake, soundAt, t, wait, watching, yawTo, particle, circle } from "./lib.js";
+import { TAU, WARN, realm, alive, flat, hash, offset, pick, push, shake, soundAt, t, wait, watching, yawTo, particle, circle, hud } from "./lib.js";
 import { Stage, builder, keepSky, later, mood, places, rgb, shuffle, together, WHITE } from "./engine.js";
 
 /** Farben wie die acht Universen des Königs. */
@@ -102,17 +102,17 @@ function parkour(s, { stage }, here, tick) {
 }
 function puzzle(s, { stage }, here, tick) {
   const d = realm(), color = SHARD_COLORS[s.i], pad = k => offset(s.base, PADS[k].x, 0, PADS[k].z), near = here.filter(p => flat(p.location, offset(s.base, PUZZLE_X, 0, 0)) < 9); if (s.solved || !near.length) return;
-  if (!s.order.length) { s.order = shuffle([0, 1, 2, 3, 4]).slice(0, 4); s.done = 0; s.show = 0; s.wait = 0; near.forEach(p => p.onScreenDisplay.setActionBar(t("puzzle"))); }
+  if (!s.order.length) { s.order = shuffle([0, 1, 2, 3, 4]).slice(0, 4); s.done = 0; s.show = 0; s.wait = 0; near.forEach(p => hud(p, t("puzzle"))); }
   for (let k = 0; k < 5; k++) circle(pad(k), 1.2, 6, s.order.slice(0, s.done).includes(k) ? rgb(.4, 1, .4) : color, s.base.y + 0.2, d);
-  if (s.done === 0 && ++s.wait > 4) { const n = Math.floor((s.wait - 5) / 2); if (n < 4) { if ((s.wait - 5) % 2 === 0) { const c = pad(s.order[n]); for (let y = 0; y < 6; y += 0.6) particle("beam", offset(c, 0, y, 0), WHITE, d); particle("flash", offset(c, 0, 1, 0), color, d); soundAt(d, "voyager.star", c, 0.8 + n * 0.15, 3); } } else if (s.wait > 24) s.wait = 0; else near.forEach(p => p.onScreenDisplay.setActionBar(t("puzzle"))); } // zeigt die Reihenfolge, wiederholt sie nach einer Pause
+  if (s.done === 0 && ++s.wait > 4) { const n = Math.floor((s.wait - 5) / 2); if (n < 4) { if ((s.wait - 5) % 2 === 0) { const c = pad(s.order[n]); for (let y = 0; y < 6; y += 0.6) particle("beam", offset(c, 0, y, 0), WHITE, d); particle("flash", offset(c, 0, 1, 0), color, d); soundAt(d, "voyager.star", c, 0.8 + n * 0.15, 3); } } else if (s.wait > 24) s.wait = 0; else near.forEach(p => hud(p, t("puzzle"))); } // zeigt die Reihenfolge, wiederholt sie nach einer Pause
   for (const p of near) { const k = PADS.findIndex((_, n) => flat(p.location, pad(n)) < 1.3 && p.location.y < s.base.y + 1), was = s.stay.get(p.id + "pad"); if (k === was) continue; s.stay.set(p.id + "pad", k); if (k < 0 || s.order.slice(0, s.done).includes(k)) continue;
     if (k === s.order[s.done]) { s.done++; soundAt(d, "voyager.star", pad(k), 1 + s.done * 0.15, 4); particle("flash", offset(pad(k), 0, 1, 0), rgb(.4, 1, .4), d); if (s.done === 4) return solve(s, stage, near); }
-    else { s.done = 0; s.wait = 0; soundAt(d, "voyager.creak", pad(k), 1.4, 3); near.forEach(q => q.onScreenDisplay.setActionBar(t("puzzle_no"))); }
+    else { s.done = 0; s.wait = 0; soundAt(d, "voyager.creak", pad(k), 1.4, 3); near.forEach(q => hud(q, t("puzzle_no"))); }
   }
 }
 function solve(s, stage, near) {
   s.solved = true; stage.gate = offset(stage.C, 11, 0, 0); const { fill, set } = builder(origin(s.i)), d = realm(); fill(14, 0, -1, PUZZLE_X - 6, 0, 1, HUE[s.i] + "_stained_glass"); for (let x = 14; x < PUZZLE_X - 5; x += 2) set(x, 0, 0, BLOCKS[s.i][4]); // Brücke in die Arena
-  near.forEach(p => { p.onScreenDisplay.setActionBar(t("puzzle_yes")); shake(p, 0.4, 0.8); }); soundAt(d, "beacon.activate", offset(s.base, PUZZLE_X, 0, 0), 1.2, 6); const mark = "voyager:chest" + s.i; if (world.getDynamicProperty(mark)) return;
+  near.forEach(p => { hud(p, t("puzzle_yes")); shake(p, 0.4, 0.8); }); soundAt(d, "beacon.activate", offset(s.base, PUZZLE_X, 0, 0), 1.2, 6); const mark = "voyager:chest" + s.i; if (world.getDynamicProperty(mark)) return;
   const box = d.getBlock(offset(origin(s.i), PUZZLE_X, 1, -5))?.getComponent("minecraft:inventory")?.container; if (!box) return; world.setDynamicProperty(mark, true); // Schatz: einmal je Welt
   const gift = (id, n) => { const item = new ItemStack("minecraft:" + id, 1); item.amount = Math.min(n, item.maxAmount); box.addItem(item); }; gift("diamond", 6); gift("golden_apple", 3); gift("experience_bottle", 24); gift(["blaze_rod", "gold_ingot", "slime_ball", "shulker_shell", "blue_ice", "trident", "ender_pearl", "netherite_scrap"][s.i], s.i === 5 ? 1 : s.i === 7 ? 4 : 8); box.addItem(new ItemStack("voyager:star_steel", 3));
 }

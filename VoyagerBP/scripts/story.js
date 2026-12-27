@@ -1,6 +1,7 @@
 // Nachts fallen Sterne vom Himmel; wo einer einschlägt, liegt eine Ruine der Sterndeuter.
 // Fünf Strukturen in der Oberwelt und ein Monolith im End, jede mit einem Buchfragment.
 import { world, system, Difficulty, ItemStack, MolangVariableMap } from "@minecraft/server";
+import { hud, chat, speak } from "./lib.js";
 
 const CELL = 320;     // höchstens eine Ruine je 320 x 320 Blöcke
 const RADIUS = 6;     // Platzbedarf ab Mitte
@@ -147,7 +148,7 @@ function findSite(p, tries, ignoreCells) {
   }
 }
 const near = (dimension, pos, distance) => dimension.getPlayers().filter(p => Math.hypot(p.location.x - pos.x, p.location.z - pos.z) < distance);
-const tell = (players, key) => players.forEach(p => p.onScreenDisplay.setActionBar({ translate: key }));
+const tell = (players, key) => players.forEach(p => hud(p, { translate: key }));
 const noise3 = (dimension, id, pos, options) => { try { dimension.playSound(id, pos, options); } catch { /* nur Ton */ } };
 function spark(dimension, id, pos, red, green, blue) {
   const vars = new MolangVariableMap(); vars.setColorRGB("variable.color", { red, green, blue });
@@ -210,7 +211,7 @@ function impact(dimension, target, index) {
 const STORM = { chance: 0.15, firstDay: 3, near: 10, stars: 0.55 }, BROOD = "voyager:star_spawn", ROLLED = "voyager:storm_day";
 let stormEnd = 0, raging = false, forced = false;
 const isNight = () => { const time = world.getTimeOfDay(); return time >= NIGHT[0] && time <= NIGHT[1]; };
-const announce = (key, sub) => world.getAllPlayers().filter(p => p.dimension.id === "minecraft:overworld").forEach(p => { p.onScreenDisplay.setTitle({ translate: key }, { fadeInDuration: 20, stayDuration: 60, fadeOutDuration: 20, subtitle: { translate: sub } }); p.playSound("voyager.whisper", { volume: 1, pitch: 0.7 }); });
+const announce = (key, sub) => world.getAllPlayers().filter(p => p.dimension.id === "minecraft:overworld").forEach(p => { p.onScreenDisplay.setTitle(speak(p, { translate: key }), { fadeInDuration: 20, stayDuration: 60, fadeOutDuration: 20, subtitle: speak(p, { translate: sub }) }); p.playSound("voyager.whisper", { volume: 1, pitch: 0.7 }); });
 function storm() {
   const day = world.getDay(), night = isNight(), over = world.getDimension("overworld");
   if (night && !raging && day >= STORM.firstDay && world.getDynamicProperty(ROLLED) !== day) { world.setDynamicProperty(ROLLED, day); if (Math.random() < STORM.chance) stormEnd = system.currentTick + NIGHT[1] - world.getTimeOfDay(); } // einmal je Nacht würfeln
@@ -259,5 +260,5 @@ system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity: p 
     const v = p.getViewDirection(), n = Math.hypot(v.x, v.z) || 1;
     ok = typeof place(p.dimension, Math.floor(p.location.x + v.x / n * 14), Math.floor(p.location.z + v.z / n * 14), choice(STRUCTURES.length)) === "number";
   }
-  if (!ok) world.sendMessage({ translate: "voyager.noroom" });
+  if (!ok) for (const p of world.getAllPlayers()) chat(p, { translate: "voyager.noroom" });
 });
