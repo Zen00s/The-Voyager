@@ -2,7 +2,7 @@
 
 Boss-Add-on für **Minecraft Bedrock** (ab 1.26.40), komplett im Überleben spielbar.
 
-![Globus, Mensch und Der Namenlose](Vorschau-3.2-Globus-Mensch-Namenloser.png)
+![Globus, Mensch und Der Namenlose](docs/bilder/3.2-Globus-Mensch-Namenloser.png)
 
 ## Installieren
 Die `.mcaddon`-Datei der [neuesten Version](https://github.com/Zen00s/The-Voyager/releases/latest) herunterladen, doppelt anklicken und beide Pakete in der Welt aktivieren.
@@ -17,6 +17,7 @@ Im Spiel: `/patchnotes` zeigt alle Neuerungen, `/voyager:debug` (Operator) schal
 ## Ordner
 - `VoyagerBP`, `VoyagerRP`: Verhaltens- und Ressourcenpaket
 - `build`: erzeugt JSON, Modelle, Bilder und Musik; dazu die Tests. `build/audio.mjs` braucht das npm-Paket `wasm-media-encoders`.
+- `docs`: Vorschaubilder und Konzeptzeichnungen
 - [DESIGN.md](DESIGN.md): wie alles aufgebaut ist
 
 ## Neue Version (Windows, Git Bash, Node)
