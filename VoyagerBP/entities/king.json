@@ -95,7 +95,8 @@
       },
       "minecraft:boss": {
         "hud_range": 100,
-        "should_darken_sky": false
+        "should_darken_sky": false,
+        "name": "Der König des Multiversums"
       },
       "minecraft:experience_reward": {
         "on_death": 30000

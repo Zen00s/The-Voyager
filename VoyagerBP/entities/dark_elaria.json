@@ -77,7 +77,8 @@
       },
       "minecraft:boss": {
         "hud_range": 90,
-        "should_darken_sky": false
+        "should_darken_sky": false,
+        "name": "Die verdorbene Elaria"
       },
       "minecraft:experience_reward": {
         "on_death": 15000

@@ -68,7 +68,8 @@
       },
       "minecraft:boss": {
         "hud_range": 90,
-        "should_darken_sky": false
+        "should_darken_sky": false,
+        "name": "Der Erste Stern"
       },
       "minecraft:experience_reward": {
         "on_death": 50000
