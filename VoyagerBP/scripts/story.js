@@ -2,6 +2,8 @@
 // Fünf Strukturen in der Oberwelt und ein Monolith im End, jede mit einem Buchfragment.
 import { world, system, Difficulty, ItemStack, MolangVariableMap } from "@minecraft/server";
 import { hud, chat, speak } from "./lib.js";
+import { PLANTS } from "./plants.js";
+import { inFight } from "./orvan.js";
 
 const CELL = 320;     // höchstens eine Ruine je 320 x 320 Blöcke
 const RADIUS = 6;     // Platzbedarf ab Mitte
@@ -14,12 +16,11 @@ const STAR = { chance: 0.07, pause: 1200, ticks: 100, height: 96, drift: 35 }; /
 // Nur auf unberührtem Gelände bauen, nie auf Gebäude, Wege, Felder oder Baumstämme
 const names = list => new Set(list.split(" ").map(b => "minecraft:" + b));
 const GROUND = names("grass_block dirt coarse_dirt dirt_with_roots podzol mycelium sand red_sand gravel clay mud stone andesite diorite granite tuff calcite coal_ore copper_ore iron_ore snow moss_block hardened_clay orange_terracotta yellow_terracotta red_terracotta brown_terracotta white_terracotta light_gray_terracotta end_stone");
-const PLANTS = names("air short_grass tall_grass fern large_fern snow_layer deadbush dandelion poppy azure_bluet blue_orchid cornflower oxeye_daisy allium lily_of_the_valley red_tulip orange_tulip white_tulip pink_tulip pink_petals wildflowers bush firefly_bush sweet_berry_bush leaf_litter short_dry_grass tall_dry_grass sunflower lilac rose_bush peony brown_mushroom red_mushroom vine oak_leaves birch_leaves spruce_leaves jungle_leaves acacia_leaves dark_oak_leaves cherry_leaves mangrove_leaves pale_oak_leaves azalea_leaves azalea_leaves_flowered");
 
 const hash = (a, b, c) => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - Math.floor(v); };
 
 /** Oberster Bodenblock ohne Pflanzen, oder undefined, wenn dort kein natürlicher Boden ist. */
-function ground(dimension, x, z) {
+export function ground(dimension, x, z) {
   let block = dimension.getTopmostBlock({ x, z });
   for (let i = 0; block && i < 24 && PLANTS.has(block.typeId); i++) block = block.below();
   return block && GROUND.has(block.typeId) ? block.y : undefined;
@@ -156,14 +157,14 @@ function spark(dimension, id, pos, red, green, blue) {
 }
 
 /** Lässt einen Stern auf den Bauplatz stürzen. Gibt false zurück, wenn die Flugbahn nicht geladen ist. */
-function dropStar(dimension, target, index, land = undefined) {
+export function dropStar(dimension, target, index, land = undefined, small = false) {
   let from;
   for (let i = 0, a = Math.random() * 8; i < 8 && !from; i++, a++) {
-    const start = { x: target.x + 0.5 + Math.cos(a * Math.PI / 4) * STAR.drift, y: target.y + STAR.height, z: target.z + 0.5 + Math.sin(a * Math.PI / 4) * STAR.drift };
+    const start = { x: target.x + 0.5 + Math.cos(a * Math.PI / 4) * STAR.drift, y: Math.min(target.y + STAR.height, 318), z: target.z + 0.5 + Math.sin(a * Math.PI / 4) * STAR.drift };
     if (dimension.isChunkLoaded(start)) from = start;
   }
   if (!from) return false;
-  const star = dimension.spawnEntity("voyager:falling_star", from);
+  const star = dimension.spawnEntity("voyager:falling_star", from); if (small) star.setProperty("voyager:small", 1);
   const step = { x: (target.x + 0.5 - from.x) / STAR.ticks, y: (target.y + 1 - from.y) / STAR.ticks, z: (target.z + 0.5 - from.z) / STAR.ticks };
   const yaw = Math.atan2(-step.x, step.z) * 180 / Math.PI; // Schweif zeigt entgegen der Flugrichtung
   star.setRotation({ x: 0, y: yaw });
@@ -210,7 +211,7 @@ function impact(dimension, target, index) {
 // ---------- Sternensturm: seltene Nächte, in denen viele Sterne fallen und Sternenbrut mitbringen ----------
 const STORM = { chance: 0.15, firstDay: 3, near: 10, stars: 0.55 }, BROOD = "voyager:star_spawn", ROLLED = "voyager:storm_day";
 let stormEnd = 0, raging = false, forced = false;
-const isNight = () => { const time = world.getTimeOfDay(); return time >= NIGHT[0] && time <= NIGHT[1]; };
+export const isNight = () => { const time = world.getTimeOfDay(); return time >= NIGHT[0] && time <= NIGHT[1]; };
 const announce = (key, sub) => world.getAllPlayers().filter(p => p.dimension.id === "minecraft:overworld").forEach(p => { p.onScreenDisplay.setTitle(speak(p, { translate: key }), { fadeInDuration: 20, stayDuration: 60, fadeOutDuration: 20, subtitle: speak(p, { translate: sub }) }); p.playSound("voyager.whisper", { volume: 1, pitch: 0.7 }); });
 function storm() {
   const day = world.getDay(), night = isNight(), over = world.getDimension("overworld");
@@ -219,6 +220,7 @@ function storm() {
   if (!on && raging) { announce("voyager.storm_end", "voyager.storm_endS"); over.getEntities({ type: BROOD }).forEach(e => { spark(over, "flash", e.location, 0.8, 0.7, 1); e.remove(); }); forced = false; stormEnd = 0; }
   raging = on; if (!on) return;
   for (const p of over.getPlayers()) {
+    if (inFight(p)) continue; // Orvan holt sich seine Sterne selbst
     if (Math.random() > STORM.stars) continue; const a = Math.random() * Math.PI * 2, r = 16 + Math.random() * 34, x = Math.floor(p.location.x + Math.cos(a) * r), z = Math.floor(p.location.z + Math.sin(a) * r); if (!over.isChunkLoaded({ x, y: 64, z })) continue;
     const top = over.getTopmostBlock({ x, z }); if (!top || top.isLiquid) continue; const target = { x, y: top.y, z }, home = { ...p.location };
     dropStar(over, target, undefined, () => {
@@ -230,7 +232,7 @@ function storm() {
 let nextStar = 0;
 function nightSky(p) {
   const time = world.getTimeOfDay();
-  if (time < NIGHT[0] || time > NIGHT[1] || system.currentTick < nextStar || Math.random() > STAR.chance) return;
+  if (time < NIGHT[0] || time > NIGHT[1] || inFight(p) || system.currentTick < nextStar || Math.random() > STAR.chance) return;
   const target = findSite(p, TRIES);
   if (target && dropStar(p.dimension, target)) nextStar = system.currentTick + STAR.pause;
 }

@@ -50,7 +50,7 @@ export function collectPages(p) {
   if (fresh) world.setDynamicProperty(PAGES, JSON.stringify(found)); return fresh;
 }
 /** Nummer des Fragments (1 bis 6), erkannt am Titel aus story.js. @param {import("@minecraft/server").ItemStack | undefined} item */
-function storyOf(item) {
+export function storyOf(item) {
   if (item?.typeId !== "minecraft:written_book" && item?.typeId !== "minecraft:writable_book") return 0;
   return Number(/^Fragment (\d)\/6$/.exec(item.getComponent("minecraft:book")?.title ?? "")?.[1] ?? 0);
 }
@@ -65,6 +65,7 @@ const LOOT = {
   shard: { first: [["minecraft:nether_star", 1]], always: [["voyager:star_steel", 3], ["minecraft:diamond", 2]] },
   elaria: { first: [["voyager:stone_glove", 1]], always: [["voyager:star_steel", 12], ["minecraft:enchanted_golden_apple", 1]] },
   firststar: { first: [["voyager:star_crown", 1]], always: [["minecraft:nether_star", 16], ["voyager:star_steel", 24]] },
+  orvan: { always: [["voyager:star_lens", 1], ["voyager:star_steel", 3], ["voyager:meteor_iron", 4]] },
   human: { always: [["voyager:star_steel", 16], ["minecraft:enchanted_golden_apple", 2], ["minecraft:totem_of_undying", 1]] },
   above: { always: [["minecraft:nether_star", 32], ["voyager:star_steel", 48], ["minecraft:enchanted_golden_apple", 4]] },
 };
@@ -73,18 +74,21 @@ export function victory(id, team) {
   const done = beaten(), loot = LOOT[id] ?? LOOT.shard, dark = nightmare(), ids = new Set(team); if (!done.includes(id)) world.setDynamicProperty(DONE, JSON.stringify([...done, id]));
   for (const p of world.getAllPlayers()) {
     if (!ids.has(p.id)) continue; system.runTimeout(() => { if (p.isValid) tellGoal(p); }, 120); const first = !p.getDynamicProperty(WON + id); p.setDynamicProperty(WON + id, true);
-    owe(p, [...loot.always, ...(first ? loot.first ?? [] : []), ...(dark ? /** @type {[string, number][]} */ ([["voyager:nightmare_shard", id.startsWith("shard") ? 1 : 2]]) : [])]);
+    owe(p, [...loot.always, ...(first ? loot.first ?? [] : []), ...(dark ? /** @type {[string, number][]} */ ([["voyager:nightmare_shard", id.startsWith("shard") || id === "orvan" ? 1 : 2]]) : [])]);
   }
 }
 /** @param {[string, number][]} items */
 export const owe = (p, items) => p.setDynamicProperty(OWED, JSON.stringify([...read(p, OWED), ...items]));
 /** Beute erst übergeben, wenn der Spieler lebt: sonst läge sie beim Sterben in der Arena. */
 function payOut(p) {
-  const items = read(p, OWED); if (!items.length || !alive(p)) return; p.setDynamicProperty(OWED, undefined); const bag = p.getComponent("minecraft:inventory")?.container;
+  const items = read(p, OWED); if (!items.length || !alive(p)) return; p.setDynamicProperty(OWED, undefined); give(p, items); p.playSound("random.levelup", { volume: 0.7, pitch: 1.2 }); chat(p, t("loot"));
+}
+/** Direkt ins Inventar; was nicht hineinpasst, fällt vor die Füße. @param {[string, number][]} items */
+export function give(p, items) {
+  const bag = p.getComponent("minecraft:inventory")?.container;
   for (const [id, count] of items) for (let left = count; left > 0;) {
     const item = new ItemStack(id, 1); item.amount = Math.min(left, item.maxAmount); left -= item.amount; const rest = bag ? bag.addItem(item) : item; if (rest) p.dimension.spawnItem(rest, p.location);
   }
-  p.playSound("random.levelup", { volume: 0.7, pitch: 1.2 }); chat(p, t("loot"));
 }
 system.runInterval(() => {
   for (const p of world.getAllPlayers()) { payOut(p); if (p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Head)?.typeId === "voyager:star_crown") for (const e of ["regeneration", "night_vision"]) p.addEffect(e, 300, { showParticles: false }); }

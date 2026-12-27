@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:crater_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "IMI",
+      "I I",
+      "I I"
+    ],
+    "key": {
+      "M": {
+        "item": "voyager:meteor_iron"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "voyager:meteor_iron"
+      }
+    ],
+    "result": {
+      "item": "voyager:crater_leggings",
+      "count": 1
+    }
+  }
+}

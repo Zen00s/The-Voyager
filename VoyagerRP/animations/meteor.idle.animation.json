@@ -1,0 +1,28 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.meteor.idle": {
+      "loop": true,
+      "animation_length": 3600,
+      "bones": {
+        "rock": {
+          "rotation": [
+            0,
+            "query.anim_time * 20",
+            0
+          ]
+        },
+        "beam": {
+          "scale": [
+            "query.property('voyager:hot')",
+            "36.0 * query.property('voyager:hot')",
+            "query.property('voyager:hot')"
+          ]
+        },
+        "shine": {
+          "scale": "query.property('voyager:hot') ? 1.0 + math.sin(query.anim_time * 200 + 0) * 0.12 : 0.4"
+        }
+      }
+    }
+  }
+}

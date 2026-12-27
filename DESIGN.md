@@ -96,3 +96,15 @@ Wunsch: Nach dem Ersten Stern steht im Palast ein Globus der Minecraft-Welt. Ein
 ## Sprache (ab 3.3.0)
 
 `/settings` (`settings.js`): Jeder Spieler wählt Deutsch oder Englisch, gespeichert in `voyager:lang` am Spieler; ohne Wahl gilt die Sprache von Minecraft. `build/packs.js` schreibt dafür jeden `voyager.`-Text zusätzlich als `de.voyager.…` und `en.voyager.…` in beide Sprachdateien, `speak` in `lib.js` wählt den passenden. **Texte deshalb nur über `hud`, `chat`, `title` und in Menüs `t(key, p)` ausgeben.** Bücher und Gegenstandsnamen kann das Spiel nicht je Spieler umstellen. Der Name am Lebensbalken kommt aus `minecraft:boss` → `name` und ist fest deutsch (`build/packs.js`); fehlt er, zeigt Minecraft „Unbekannt“.
+
+## Spielanfang (ab 3.4.0)
+
+`scripts/early.js`, Modelle `build/early.js`, Texte `build/early-texts.js`, Prüfung `build/test-early.mjs`.
+
+**Sternschnuppen:** Nachts alle 2 bis 3 Minuten eine, 30 bis 58 Blöcke entfernt; wer sie sieht, wartet gemeinsam auf die nächste. Sie verändert keine Blöcke. In den ersten 30 Sekunden 3 Meteoreisen, danach 1, für jeden im Umkreis von 12 Blöcken. Sofort testen: `/scriptevent voyager:schnuppe`.
+
+**Krater-Ausrüstung:** Eisenrezepte mit einem Meteoreisen je Teil. Schwert +7 (hält 780 Schläge), Rüstung 17 Punkte und 4 % weniger Schaden durch Bosse je Teil. Nutzt sich ab, Reparatur mit Meteoreisen.
+
+**Altar der Zählung:** Ein Wesen, weil das Paket keine eigenen Blöcke hat. Anklicken oder daneben schleichen = Auftrag, schlagen = abbauen. Fortschritt je Spieler in `voyager:quest` (1 bis 4 = läuft, 5 = alle geschafft). Der Tempel im Nether folgt, siehe `docs/konzepte/Nether-und-Early-Game.md`.
+
+**Orvan, der Zähler (ab 3.5.0):** `scripts/orvan.js`, Prüfung `build/test-orvan.mjs`. Ab dem dritten Auftrag nachts am Altar mit 2 Meteoreisen rufen (Oberwelt, freier Himmel), höchstens ein Kampf gleichzeitig. 200 Leben, ab der Hälfte Phase 2. Außerhalb des Lichts zählen Treffer nur 20 %; jeder Lichtkreis hält 3 Treffer je Mitspieler. Seine Angriffe sind normale Angriffe, Rüstung hilft also. Sind alle 30 Sekunden weg, verschwindet er. Der Preis steht als `voyager:orvan_paid` beim Spieler und kommt ohne Sieg immer ins Inventar zurück. Die Beute gibt es beim letzten Treffer, nicht erst nach der Szene. Beute je Sieg: Sternenlinse, 3 Sternenstahl, 4 Meteoreisen. Sofort testen: `/scriptevent voyager:orvan`.

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:altar"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "MBM",
+      "SSS"
+    ],
+    "key": {
+      "M": {
+        "item": "voyager:meteor_iron"
+      },
+      "B": {
+        "item": "minecraft:book"
+      },
+      "S": {
+        "item": "minecraft:stone_bricks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "voyager:meteor_iron"
+      }
+    ],
+    "result": {
+      "item": "voyager:altar",
+      "count": 1
+    }
+  }
+}

@@ -8,9 +8,10 @@ Boss-Add-on für **Minecraft Bedrock** (ab 1.26.40), komplett im Überleben spie
 Die `.mcaddon`-Datei der [neuesten Version](https://github.com/Zen00s/The-Voyager/releases/latest) herunterladen, doppelt anklicken und beide Pakete in der Welt aktivieren.
 
 ## So geht es los
-1. Nachts nach fallenden Sternen suchen, dort gibt es Sternenstahl.
-2. Vier Sternenstahl um einen Kompass legen: Der Sternenkompass bringt dich in den Sternenpalast.
-3. Der Chat nennt immer das nächste Ziel.
+1. Nachts zu den Sternschnuppen laufen: Aus Meteoreisen entstehen Kraterschwert, Kraterrüstung und der Altar der Zählung mit den ersten Aufträgen. Dort rufst du später nachts Orvan, den Zähler, den ersten Mini-Boss.
+2. Nach großen fallenden Sternen suchen, dort steht eine Ruine mit Sternenstahl.
+3. Vier Sternenstahl um einen Kompass legen: Der Sternenkompass bringt dich in den Sternenpalast.
+4. Der Chat nennt immer das nächste Ziel.
 
 Im Spiel: `/settings` stellt Deutsch oder Englisch ein, `/patchnotes` zeigt alle Neuerungen, `/voyager:debug` (Operator) schaltet Tore und Standbilder.
 

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:crater_chestplate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "I I",
+      "IMI",
+      "III"
+    ],
+    "key": {
+      "M": {
+        "item": "voyager:meteor_iron"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "voyager:meteor_iron"
+      }
+    ],
+    "result": {
+      "item": "voyager:crater_chestplate",
+      "count": 1
+    }
+  }
+}

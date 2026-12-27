@@ -1010,6 +1010,86 @@
           "blend_transition": 0.2
         }
       }
+    },
+    "controller.animation.orvan.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "call": "variable.pose == 1"
+            },
+            {
+              "aim": "variable.pose == 2"
+            },
+            {
+              "slam": "variable.pose == 3"
+            },
+            {
+              "count": "variable.pose == 4"
+            },
+            {
+              "death": "variable.pose == 5"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "call": {
+          "animations": [
+            "call"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 1"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "aim": {
+          "animations": [
+            "aim"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "slam": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "count": {
+          "animations": [
+            "count"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "transitions": [
+            {
+              "default": "variable.pose != 5"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
     }
   }
 }

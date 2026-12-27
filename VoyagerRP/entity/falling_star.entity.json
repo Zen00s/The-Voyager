@@ -16,6 +16,7 @@
         "fall": "animation.falling_star.fall"
       },
       "scripts": {
+        "scale": "query.property('voyager:small') ? 0.4 : 1.0",
         "animate": [
           "fall"
         ]

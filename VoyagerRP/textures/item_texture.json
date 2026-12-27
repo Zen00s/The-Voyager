@@ -20,17 +20,32 @@
     "void_blade": {
       "textures": "textures/items/void_blade"
     },
+    "crater_sword": {
+      "textures": "textures/items/crater_sword"
+    },
     "star_helmet": {
       "textures": "textures/items/star_helmet"
+    },
+    "crater_helmet": {
+      "textures": "textures/items/crater_helmet"
     },
     "star_chestplate": {
       "textures": "textures/items/star_chestplate"
     },
+    "crater_chestplate": {
+      "textures": "textures/items/crater_chestplate"
+    },
     "star_leggings": {
       "textures": "textures/items/star_leggings"
     },
+    "crater_leggings": {
+      "textures": "textures/items/crater_leggings"
+    },
     "star_boots": {
       "textures": "textures/items/star_boots"
+    },
+    "crater_boots": {
+      "textures": "textures/items/crater_boots"
     },
     "star_compass": {
       "textures": "textures/items/star_compass"
@@ -49,6 +64,15 @@
     },
     "star_crown": {
       "textures": "textures/items/star_crown"
+    },
+    "meteor_iron": {
+      "textures": "textures/items/meteor_iron"
+    },
+    "altar": {
+      "textures": "textures/items/altar"
+    },
+    "star_lens": {
+      "textures": "textures/items/star_lens"
     }
   }
 }

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "voyager:crater_sword"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "M",
+      "I",
+      "K"
+    ],
+    "key": {
+      "M": {
+        "item": "voyager:meteor_iron"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "K": {
+        "item": "minecraft:stick"
+      }
+    },
+    "unlock": [
+      {
+        "item": "voyager:meteor_iron"
+      }
+    ],
+    "result": {
+      "item": "voyager:crater_sword",
+      "count": 1
+    }
+  }
+}

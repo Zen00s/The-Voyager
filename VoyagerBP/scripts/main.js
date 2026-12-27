@@ -10,6 +10,7 @@ import "./gauntlet.js";
 import "./debug.js";
 import "./patchnotes.js";
 import "./settings.js";
+import "./early.js";
 
 // ---------- Einstellungen: hier lässt sich der Kampf leichter oder schwerer machen ----------
 const HOLE = { x: 64, y: 130, z: 0 };        // schwarzes Loch über der Hauptinsel

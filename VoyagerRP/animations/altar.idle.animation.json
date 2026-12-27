@@ -1,0 +1,37 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.altar.idle": {
+      "loop": true,
+      "animation_length": 3600,
+      "bones": {
+        "ring": {
+          "rotation": [
+            0,
+            "query.anim_time * 30",
+            0
+          ]
+        },
+        "stars": {
+          "rotation": [
+            0,
+            "query.anim_time * -14",
+            0
+          ]
+        },
+        "heart": {
+          "rotation": [
+            "query.anim_time * 40",
+            "query.anim_time * 55",
+            0
+          ],
+          "position": [
+            0,
+            "math.sin(query.anim_time * 90 + 0) * 0.8",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

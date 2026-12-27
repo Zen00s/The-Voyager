@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "voyager:meteor",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "fx": "beacon_beam_transparent"
+      },
+      "textures": {
+        "default": "textures/voyager/meteor",
+        "fx": "textures/voyager/meteor_fx"
+      },
+      "geometry": {
+        "default": "geometry.meteor",
+        "fx": "geometry.meteor_fx"
+      },
+      "animations": {
+        "idle": "animation.meteor.idle"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.realm",
+        "controller.render.princess_fx"
+      ]
+    }
+  }
+}
